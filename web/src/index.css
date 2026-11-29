@@ -2,62 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-/* GridSage design tokens - "Reds" palette (#fff5f0 #fee0d2 #fcbba1 #fc9272 #fb6a4a #ef3b2c #cb181d #a50f15 #67000d).
-   Chart series pairs were checked with the dataviz palette validator:
-     light: #a50f15 / #fb6a4a  (CVD dE 24, coral needs labels/table relief -> every chart has legend + table view)
-     dark:  #f26446 / #c4161c  (CVD dE 15; comparison series also drawn dashed as a second, non-colour cue) */
+/* GridSage "control room" design tokens - Reds palette (#fff5f0 #fee0d2 #fcbba1 #fc9272 #fb6a4a #ef3b2c #cb181d #a50f15 #67000d).
+   Chart series pairs checked with the dataviz palette validator:
+     dark (default): #f26446 / #c4161c  (CVD dE 15; comparison series also drawn dashed as a non-colour cue)
+     light:          #a50f15 / #fb6a4a  (CVD dE 24; coral relieved by legends + table views) */
 :root {
-  --page: 250 246 245;
+  --page: 245 243 242;
   --surface: 255 255 255;
-  --sunken: 255 245 240;
-  --line: 236 224 220;
-  --ink: 28 18 18;
-  --ink2: 88 72 70;
-  --muted: 134 117 114;
+  --sunken: 248 244 243;
+  --line: 226 218 216;
+  --ink: 24 18 19;
+  --ink2: 84 72 72;
+  --muted: 128 116 115;
   --brand: 165 15 21;
   --brandsoft: 254 224 210;
-  --sidebar: 165 15 21;
-  --sidebar-active: 103 0 13;
-  --c1: #a50f15; --c2: #fb6a4a; --c3: #737373; --c4: #a3a3a3; --cmuted: #d6cbc8; --cink: #1c1212;
-  --grid: #efe4e1; --axis: #6b5a58; --tooltip-bg: #ffffff;
+  --gridline: 0 0 0;
+  --gridalpha: 0.035;
+  --glow: 165 15 21;
+  --c1: #a50f15; --c2: #fb6a4a; --c3: #737373; --c4: #a3a3a3; --cmuted: #d6cbc8; --cink: #181213;
+  --grid: #ece3e1; --axis: #6b5a58; --tooltip-bg: #ffffff;
   --seq1: #fee0d2; --seq2: #fcbba1; --seq3: #fc9272; --seq4: #fb6a4a; --seq5: #ef3b2c; --seq6: #cb181d; --seq7: #a50f15; --seq8: #67000d;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --page: 17 12 12;
-  --surface: 28 21 21;
-  --sunken: 38 28 28;
-  --line: 60 45 44;
-  --ink: 246 237 235;
-  --ink2: 203 189 186;
-  --muted: 152 136 133;
+  --page: 13 11 12;
+  --surface: 21 18 20;
+  --sunken: 29 25 27;
+  --line: 50 42 44;
+  --ink: 242 236 234;
+  --ink2: 190 178 176;
+  --muted: 140 128 126;
   --brand: 242 100 70;
-  --brandsoft: 74 22 20;
-  --sidebar: 60 10 14;
-  --sidebar-active: 103 0 13;
-  --c1: #f26446; --c2: #c4161c; --c3: #a3a3a3; --c4: #737373; --cmuted: #5c4c4a; --cink: #f6edeb;
-  --grid: #3a2c2b; --axis: #c8bab7; --tooltip-bg: #241b1b;
-  --seq1: #4a0a0e; --seq2: #67000d; --seq3: #a50f15; --seq4: #cb181d; --seq5: #ef3b2c; --seq6: #fb6a4a; --seq7: #fc9272; --seq8: #fcbba1;
+  --brandsoft: 66 20 18;
+  --gridline: 255 255 255;
+  --gridalpha: 0.035;
+  --glow: 242 100 70;
+  --c1: #f26446; --c2: #c4161c; --c3: #a3a3a3; --c4: #737373; --cmuted: #4e4244; --cink: #f2ecea;
+  --grid: #2e2729; --axis: #b8aaa8; --tooltip-bg: #1d191b;
+  --seq1: #3a0a0e; --seq2: #67000d; --seq3: #a50f15; --seq4: #cb181d; --seq5: #ef3b2c; --seq6: #fb6a4a; --seq7: #fc9272; --seq8: #fcbba1;
   color-scheme: dark;
 }
 
-html, body, #root { height: 100%; }
-body { @apply bg-page text-ink font-sans antialiased; }
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-page text-ink font-sans antialiased;
+  /* fine "control room" grid behind everything */
+  background-image:
+    linear-gradient(rgb(var(--gridline) / var(--gridalpha)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--gridline) / var(--gridalpha)) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
 
 @layer components {
-  .card { @apply bg-surface border border-line rounded-2xl; box-shadow: 0 1px 2px rgb(0 0 0 / 0.03); }
-  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink2; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-medium text-ink hover:bg-sunken transition-colors disabled:opacity-50; }
-  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-2 text-sm font-medium text-white hover:opacity-90 transition-opacity disabled:opacity-50; }
-  .label { @apply text-xs font-medium uppercase tracking-wider text-muted; }
-  .link { @apply text-[13px] font-medium text-brand underline underline-offset-2 hover:opacity-80; }
+  .card { @apply relative bg-surface border border-line rounded-md; }
+  .panel-label { @apply font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded border border-line bg-surface px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-ink2; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded border border-line bg-surface px-4 py-1.5 text-sm font-medium text-ink hover:border-brand/60 transition-colors disabled:opacity-50; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded bg-brand px-5 py-2 text-sm font-semibold text-white transition-all hover:brightness-110 disabled:opacity-50; box-shadow: 0 0 0 1px rgb(var(--glow) / 0.5), 0 0 22px rgb(var(--glow) / 0.25); }
+  .label { @apply font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted; }
+  .link { @apply text-[13px] font-medium text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand; }
   .tnum { font-variant-numeric: tabular-nums; }
-  .select { @apply rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand/30; }
+  .glow-dot { @apply inline-block h-2 w-2 rounded-full bg-brand; box-shadow: 0 0 8px rgb(var(--glow) / 0.9); }
+  .select { @apply rounded border border-line bg-surface px-3 py-2 text-sm text-ink focus:outline-none focus:ring-1 focus:ring-brand; }
 }
 
 /* Recharts: recessive axes and grid in both themes */
 .recharts-cartesian-grid line { stroke: var(--grid); }
-.recharts-cartesian-axis-tick text { fill: var(--axis); font-size: 11px; }
+.recharts-cartesian-axis-tick text { fill: var(--axis); font-size: 11px; font-family: "IBM Plex Mono", ui-monospace, monospace; }
 .recharts-cartesian-axis-line, .recharts-cartesian-axis-tick-line { stroke: var(--grid); }
 .recharts-tooltip-cursor { stroke: var(--axis); stroke-opacity: 0.35; }
 .recharts-surface:focus, .recharts-wrapper:focus, .recharts-sector:focus { outline: none; }
+
+@keyframes gs-pulse { 0%, 100% { opacity: .35 } 50% { opacity: 1 } }
+@keyframes gs-flow { from { stroke-dashoffset: 240 } to { stroke-dashoffset: 0 } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

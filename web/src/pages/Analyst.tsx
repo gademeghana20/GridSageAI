@@ -58,7 +58,7 @@ export default function Analyst() {
   const live = status === "ready";
   return (
     <>
-      <PageHeader title="Ask the data in plain English">
+      <PageHeader eyebrow="AI analyst" title="Ask the data in plain English">
         Ask a question about Germany's electricity demand and get an answer based only on this project's data.
       </PageHeader>
 
@@ -78,8 +78,8 @@ export default function Analyst() {
           <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
             {msgs.length === 0 && (
               <div className="mx-auto max-w-lg py-6 text-center">
-                <div className="mx-auto mb-3 grid h-11 w-11 place-items-center rounded-xl bg-brandsoft text-brand"><Sparkles size={20} /></div>
-                <div className="text-[19px] font-normal tracking-tight">{live ? "What would you like to know?" : "The analyst is not connected here"}</div>
+                <div className="mx-auto mb-3 grid h-11 w-11 place-items-center rounded bg-brandsoft text-brand"><Sparkles size={20} /></div>
+                <div className="text-[16px] font-semibold tracking-tight">{live ? "What would you like to know?" : "The analyst is not connected here"}</div>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-ink2">{notice(status)}</p>
                 <div className="mt-5 flex flex-col gap-2">
                   {EXAMPLES.map((q) => (
@@ -95,7 +95,7 @@ export default function Analyst() {
           </div>
 
           <form className="border-t border-line p-3" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
-            <div className="flex items-end gap-2 rounded-xl border border-line bg-sunken px-3 py-2 focus-within:ring-2 focus-within:ring-brand/40">
+            <div className="flex items-end gap-2 rounded border border-line bg-sunken px-3 py-2 focus-within:ring-2 focus-within:ring-brand/40">
               <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={1} maxLength={1000} disabled={!live || busy}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(input); } }}
                 placeholder={live ? "Ask about demand, wind and solar, prices, forecasts or anomalies…" : "Not available"}
@@ -136,7 +136,7 @@ function Bubble({ m }: { m: Msg }) {
       <div className={clsx("grid h-8 w-8 shrink-0 place-items-center rounded-full", user ? "bg-sunken text-ink2" : "bg-brandsoft text-brand")}>
         {user ? <User size={15} /> : <Bot size={15} />}
       </div>
-      <div className={clsx("max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed",
+      <div className={clsx("max-w-[85%] rounded-md px-4 py-2.5 text-sm leading-relaxed",
         user ? "bg-brand text-white" : m.failed ? "border border-line bg-sunken text-ink2" : "border border-line bg-surface text-ink")}>
         <div className="whitespace-pre-wrap">{m.content}</div>
         {m.tools && m.tools.length > 0 && (

@@ -4,7 +4,7 @@ export default {
   darkMode: ["class", '[data-theme="dark"]'],
   theme: {
     extend: {
-      fontFamily: { sans: ["Roboto", "system-ui", "-apple-system", "Segoe UI", "sans-serif"] },
+      fontFamily: { sans: ["Space Grotesk", "system-ui", "-apple-system", "Segoe UI", "sans-serif"], mono: ["IBM Plex Mono", "ui-monospace", "Consolas", "monospace"] },
       colors: {
         page: "rgb(var(--page) / <alpha-value>)",
         surface: "rgb(var(--surface) / <alpha-value>)",

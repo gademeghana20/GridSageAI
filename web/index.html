@@ -10,7 +10,7 @@
       // apply saved / system theme before first paint (no flash)
       try {
         var t = localStorage.getItem("gs-theme");
-        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        if (!t) t = "dark"; // control-room look is dark-first
         document.documentElement.dataset.theme = t;
       } catch (e) { document.documentElement.dataset.theme = "light"; }
     </script>

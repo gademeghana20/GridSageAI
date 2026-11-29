@@ -33,27 +33,28 @@ data pipeline (Python) ──> data/app/*.parquet ──> src/app_data/export_we
 | Routing | react-router 6 | Clean URLs (`/patterns`, `/forecasting`, ...) |
 
 ## Design rules applied
-- **Visual language:** modelled on the owner's ResolveIQ project, in a Material style:
-  - a solid brand-coloured sidebar with a white pill action button and a dot on the active item
-  - a top bar with icon buttons and a context pill
-  - a hero banner on the Overview page
-  - white rounded cards, plain-weight titles and section headings
-  - donut charts with the total in the centre, "View as table" links, segmented buttons with a ✓, and brand-coloured table headers
-  - Roboto (self-hosted)
+- **Visual language:** an "energy control room" look, designed for this project.
+  - Dark-first charcoal interface on a fine grid background, with a light mode available.
+  - A slim top bar with tabs. The active tab has a glowing red underline.
+  - Instrument-style panels: sharp corners, a red accent edge, small uppercase monospace labels.
+  - Large monospace numbers with mini trend lines.
+  - A sign-in screen with an animated power-grid pattern.
+  - Fonts: Space Grotesk (UI and headings) and IBM Plex Mono (numbers and labels), self-hosted.
 - **Colour:** the ColorBrewer "Reds" palette (`#fff5f0` … `#67000d`).
-  - Sequential steps are used for the heatmap: dark = high in light mode, bright = high in dark mode.
+  - Sequential steps are used for the heatmap.
   - Two-series pairs were checked with the dataviz palette validator:
-    - **Light mode:** `#a50f15` / `#fb6a4a` passes every check (colour-blind ΔE 24). The coral needs labels or a table view as relief, which every chart has.
-    - **Dark mode:** two reds cannot meet every check, so `#f26446` / `#c4161c` (colour-blind ΔE 15) is used. The **comparison series** (ENTSO-E, weekend, expected load) is also drawn **dashed**, a second cue besides colour.
+    - **Dark (default):** `#f26446` / `#c4161c` (colour-blind ΔE 15). The comparison series (ENTSO-E, weekend, expected load) is also drawn **dashed**, a second cue besides colour.
+    - **Light:** `#a50f15` / `#fb6a4a` (colour-blind ΔE 24).
   - Minor baselines use neutral greys.
-- **Axes and labels:** one y-axis per chart, clean tick values, and direct labels used sparingly.
+- **Axes and labels:** one y-axis per chart and clean tick values.
 - **Accessibility:**
-  - "View as table" on every main chart
+  - a Table view on every main chart
   - tooltips everywhere
   - keyboard-accessible controls
-  - a mobile layout with a slide-out menu
+  - reduced motion respected for the animated sign-in background
+  - scrollable tabs on mobile
 - **Honesty:**
-  - Caveats are shown next to their charts: the 2019 ENTSO-E bias, the COVID-19 period, associations rather than causes, prices only from Sep 2018.
+  - Caveats are shown next to their charts.
   - Every page credits ENTSO-E and OPSD and says the project is not endorsed by either.
 ## Pages
 | URL | Content |

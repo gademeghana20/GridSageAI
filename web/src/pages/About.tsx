@@ -20,15 +20,15 @@ const CHECKS = [
 export default function About() {
   return (
     <>
-      <PageHeader title="About this project">
+      <PageHeader eyebrow="About" title="About this project">
         GridSage turns six years of public grid data into clear insights about how Germany uses electricity.
       </PageHeader>
 
       <section className="card p-5 sm:p-6">
-        <h2 className="mb-4 text-[19px] font-normal tracking-tight">How the numbers are made</h2>
+        <h2 className="mb-4 text-[16px] font-semibold tracking-tight">How the numbers are made</h2>
         <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="flex gap-3 rounded-xl border border-line bg-sunken p-4">
+            <li key={title} className="flex gap-3 rounded border border-line bg-sunken p-4">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brandsoft text-brand"><Icon size={17} /></span>
               <span>
                 <span className="block text-[14px] font-medium"><span className="tnum mr-1.5 text-muted">{i + 1}.</span>{title}</span>
@@ -41,7 +41,7 @@ export default function About() {
 
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section className="card p-5 sm:p-6">
-          <h2 className="mb-4 text-[19px] font-normal tracking-tight">How the results were checked</h2>
+          <h2 className="mb-4 text-[16px] font-semibold tracking-tight">How the results were checked</h2>
           <ul className="space-y-3">
             {CHECKS.map((c) => (
               <li key={c} className="flex gap-2.5 text-[14px] leading-relaxed text-ink2">
@@ -52,7 +52,7 @@ export default function About() {
         </section>
 
         <section className="card p-5 sm:p-6">
-          <h2 className="mb-4 text-[19px] font-normal tracking-tight">Good to know</h2>
+          <h2 className="mb-4 text-[16px] font-semibold tracking-tight">Good to know</h2>
           <ul className="list-disc space-y-2 pl-5 text-[14px] leading-relaxed text-ink2">
             <li>Historical data for Germany as a whole (2015 – Sep 2020), not live.</li>
             <li>"Wind + solar" does not include other renewables such as hydro or biomass.</li>
@@ -64,7 +64,7 @@ export default function About() {
       </div>
 
       <section className="card mt-4 p-5 sm:p-6">
-        <h2 className="mb-3 text-[19px] font-normal tracking-tight">Data source and credits</h2>
+        <h2 className="mb-3 text-[16px] font-semibold tracking-tight">Data source and credits</h2>
         <p className="text-[14px] leading-relaxed text-ink2">
           Original source: <b className="font-medium text-ink">ENTSO-E Transparency Platform</b>. Data package: Open Power System Data. 2020.
           Data Package Time series. Version 2020-10-06.{" "}

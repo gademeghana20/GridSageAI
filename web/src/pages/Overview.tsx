@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Area, CartesianGrid, ComposedChart, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Activity, ArrowRight, BarChart3, Bot, CalendarRange, Gauge, ShieldCheck, TriangleAlert, Wind } from "lucide-react";
-import { BarList, ChartCard, ChartTooltip, DataTable, Donut, ErrorState, Kpi, LegendItems, Loading, SectionTitle, Segmented } from "../components/ui";
+import { ArrowRight, CalendarRange, Gauge, TriangleAlert, Wind } from "lucide-react";
+import { BarList, ChartCard, ChartTooltip, DataTable, Donut, ErrorState, Kpi, LegendItems, Loading, PageHeader, SectionTitle, Segmented } from "../components/ui";
 import { useData, type OverviewData } from "../lib/data";
 import { fmt, isoDateLabel, niceAxis, pct } from "../lib/format";
 import { useChartColors } from "../lib/theme";
@@ -38,14 +38,16 @@ export default function Overview() {
 
   return (
     <>
-      <Hero hours={h.hours} />
+      <PageHeader eyebrow="Germany · national grid" title="Energy demand intelligence">
+        Six years of hourly grid data — {fmt(h.hours, 0)} hours — turned into patterns, forecasts and anomaly alerts.
+      </PageHeader>
 
       <SectionTitle>2019 at a glance</SectionTitle>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi big label="Electricity used" value={fmt(y19.totalTwh, 0)} unit="TWh" note={<>{pct((y19.totalTwh! / y18.totalTwh! - 1) * 100, 1, true)} vs 2018</>} />
-        <Kpi big label="Peak hourly demand" value={fmt(y19.peakLoadGw, 1)} unit="GW"
+        <Kpi big label="Electricity used" trend={data.kpis.filter((x) => x.totalTwh !== null).map((x) => x.totalTwh!)} value={fmt(y19.totalTwh, 0)} unit="TWh" note={<>{pct((y19.totalTwh! / y18.totalTwh! - 1) * 100, 1, true)} vs 2018</>} />
+        <Kpi big label="Peak hourly demand" trend={data.kpis.map((x) => x.peakLoadGw)} value={fmt(y19.peakLoadGw, 1)} unit="GW"
           note={<>All-time high in data: {fmt(Math.max(...data.kpis.map((x) => x.peakLoadGw)), 1)} GW (2017)</>} />
-        <Kpi big label="Wind + solar vs demand" value={fmt(y19.windSolarPct, 1)} unit="%"
+        <Kpi big label="Wind + solar vs demand" trend={data.kpis.map((x) => x.windSolarPct)} value={fmt(y19.windSolarPct, 1)} unit="%"
           help="Wind + solar generation divided by load. Not the full renewable share (hydro, biomass excluded)."
           note={<>Up from {fmt(first.windSolarPct, 0)}% in 2015</>} />
         <Kpi big label="Day-ahead forecast error" value={fmt(h.oursMape2019, 2)} unit="% MAPE"
@@ -115,7 +117,7 @@ export default function Overview() {
         </ChartCard>
 
         <section className="card p-5 lg:col-span-3">
-          <h3 className="mb-4 text-[19px] font-normal tracking-tight">Key findings</h3>
+          <h3 className="mb-4 text-[16px] font-semibold tracking-tight">Key findings</h3>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Finding icon={CalendarRange} to="/patterns" title="Three demand cycles"
               text="Daily (peak ~11:00), weekly (weekends ~18% lower) and yearly (February highest, May lowest)." />
@@ -132,49 +134,12 @@ export default function Overview() {
   );
 }
 
-function Hero({ hours }: { hours: number }) {
-  const features = [
-    { icon: BarChart3, t: "Patterns in seconds", d: "Daily, weekly and seasonal demand cycles at a glance." },
-    { icon: Activity, t: "Day-ahead forecasts", d: "Back-tested against the official ENTSO-E forecast." },
-    { icon: TriangleAlert, t: "Anomalies explained", d: "Unusual hours matched to holidays and calendar events." },
-    { icon: ShieldCheck, t: "Every number verified", d: "Reconciled against SQL and the raw source data." },
-  ];
-  return (
-    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#cb181d] via-[#a50f15] to-[#67000d] p-6 text-white sm:p-9">
-      <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-white/10" />
-      <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-white/[0.06]" />
-      <div className="relative grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-center">
-        <div>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium">Germany · {fmt(hours, 0)} hours of grid data</div>
-          <h1 className="text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[40px]">From raw grid data<br />to clear decisions.</h1>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/85">
-            Demand patterns, day-ahead forecasts and anomaly detection for Germany's power grid.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/forecasting" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#a50f15] hover:opacity-95">
-              Explore forecasts <ArrowRight size={16} /></Link>
-            <Link to="/analyst" className="inline-flex items-center gap-2 rounded-full border border-white/60 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10">
-              <Bot size={16} /> Ask the AI analyst</Link>
-          </div>
-        </div>
-        <ul className="space-y-4">
-          {features.map(({ icon: Icon, t, d }) => (
-            <li key={t} className="flex gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15"><Icon size={17} /></span>
-              <span><span className="block text-[15px] font-medium">{t}</span><span className="block text-[13px] text-white/80">{d}</span></span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 function Finding({ icon: Icon, title, text, to }: { icon: typeof Wind; title: string; text: string; to: string }) {
   return (
     <li>
-      <Link to={to} className="group flex h-full gap-3 rounded-xl border border-line p-3.5 transition-colors hover:border-brand/50 hover:bg-sunken">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brandsoft text-brand"><Icon size={17} /></span>
+      <Link to={to} className="group flex h-full gap-3 rounded border border-line p-3.5 transition-colors hover:border-brand/60 hover:bg-sunken">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded border border-brand/40 text-brand"><Icon size={17} /></span>
         <span>
           <span className="flex items-center gap-1 text-[14px] font-medium">{title}<ArrowRight size={14} className="text-brand opacity-0 transition-opacity group-hover:opacity-100" /></span>
           <span className="mt-0.5 block text-[13px] leading-relaxed text-ink2">{text}</span>

@@ -55,7 +55,7 @@ export default function Forecasting() {
 
   return (
     <>
-      <PageHeader title="Predicting tomorrow's demand, hour by hour">
+      <PageHeader eyebrow="Day-ahead forecasting" title="Predicting tomorrow's demand, hour by hour">
         A back-test on history: every model forecasts all 24 hours of the next day using only demand known up to the end of
         the day before yesterday, and is scored on a year it never saw during training.
       </PageHeader>

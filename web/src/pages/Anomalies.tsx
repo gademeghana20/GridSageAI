@@ -52,7 +52,7 @@ export default function Anomalies() {
 
   return (
     <>
-      <PageHeader title="Which hours and days were unusual?">
+      <PageHeader eyebrow="Anomaly detection" title="Which hours and days were unusual?">
         A model estimates what demand should have been for every hour from the calendar and recent history. Hours far
         from that expectation are flagged and checked against known calendar events. Context is not proof of cause.
       </PageHeader>
@@ -97,7 +97,7 @@ export default function Anomalies() {
 
       <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-5">
         <section className="card flex flex-col p-4 sm:p-5 xl:col-span-2">
-          <h2 className="text-[19px] font-normal tracking-tight">Event list</h2>
+          <h2 className="text-[16px] font-semibold tracking-tight">Event list</h2>
           <p className="mb-3 mt-0.5 text-[13px] text-muted">Select an event to see it on the chart.</p>
           <div className="max-h-[430px] overflow-auto rounded-lg border border-line">
             {events.length === 0 && <div className="p-4 text-sm text-muted">No events match the filters.</div>}

@@ -35,9 +35,9 @@ All figures are observed historical data. Relationships shown are associations, 
 | **Anomaly detection** | **About** |
 | ![Anomalies](docs/images/anomalies.png) | ![About](docs/images/about.png) |
 
-| Dark mode | Mobile |
+| Light mode | Mobile |
 |---|---|
-| ![Dark mode](docs/images/overview-dark.png) | <img src="docs/images/mobile.png" alt="Mobile" width="260"> |
+| ![Light mode](docs/images/overview-light.png) | <img src="docs/images/mobile.png" alt="Mobile" width="260"> |
 
 ---
 

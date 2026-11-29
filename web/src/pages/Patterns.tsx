@@ -37,7 +37,7 @@ export default function Patterns() {
 
   return (
     <>
-      <PageHeader title="When does Germany use electricity?">
+      <PageHeader eyebrow="Demand patterns" title="When does Germany use electricity?">
         Demand follows three overlapping cycles — daily, weekly and seasonal. Choose a year range to compare periods.
       </PageHeader>
 
