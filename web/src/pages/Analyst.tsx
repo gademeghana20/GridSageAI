@@ -62,7 +62,7 @@ export default function Analyst() {
         Ask a question about Germany's electricity demand and get an answer based only on this project's data.
       </PageHeader>
 
-      <div className="max-w-4xl">
+      <div>
         <ul className="mb-4 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-ink2">
           <li className="flex items-center gap-1.5"><Database size={15} className="text-brand" />Answers only from this data</li>
           <li className="flex items-center gap-1.5"><Eye size={15} className="text-brand" />Shows the data behind each answer</li>
@@ -77,14 +77,14 @@ export default function Analyst() {
 
           <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
             {msgs.length === 0 && (
-              <div className="mx-auto max-w-lg py-6 text-center">
+              <div className="mx-auto max-w-4xl py-6 text-center">
                 <div className="mx-auto mb-3 grid h-11 w-11 place-items-center rounded bg-brandsoft text-brand"><Sparkles size={20} /></div>
                 <div className="text-[16px] font-semibold tracking-tight">{live ? "What would you like to know?" : "The analyst is not connected here"}</div>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-ink2">{notice(status)}</p>
-                <div className="mt-5 flex flex-col gap-2">
+                <div className="mt-6 grid grid-cols-1 gap-2.5 md:grid-cols-2">
                   {EXAMPLES.map((q) => (
                     <button key={q} disabled={!live} onClick={() => ask(q)}
-                      className="rounded-lg border border-line bg-surface px-3 py-2 text-left text-[13px] text-ink2 transition-colors enabled:hover:border-brand/60 enabled:hover:text-ink disabled:opacity-60">{q}</button>
+                      className="rounded border border-line bg-surface px-4 py-3 text-left text-[14px] text-ink2 transition-colors enabled:hover:border-brand/60 enabled:hover:text-ink disabled:opacity-60">{q}</button>
                   ))}
                 </div>
               </div>
