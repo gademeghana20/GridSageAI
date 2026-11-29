@@ -1,0 +1,10 @@
+# Runtime dependencies for the Streamlit dashboard only (used by Streamlit Community Cloud,
+# which reads the requirements file next to the entrypoint app/streamlit_app.py).
+# Verified in a clean Python 3.12 environment with tests/test_app_pages.py.
+streamlit>=1.67,<2
+pandas>=3.1
+numpy>=2.5
+pyarrow>=26
+altair>=6.3
+anthropic>=2.14
+python-dotenv>=1.2

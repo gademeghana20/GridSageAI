@@ -1,0 +1,206 @@
+event_id,method,series,n_hours,direction,max_abs_z,mean_residual_mw,mean_residual_pct,detail,start_local,end_local,known_context
+1,daily_residual,load_mw,24,above_expected,3.756,3832.964,8.104,daily load +8.1% vs expected,2015-03-01 00:00:00+01:00,2015-03-01 23:00:00+01:00,
+2,daily_residual,load_mw,24,below_expected,7.156,-8518.676,-15.341,daily load -15.3% vs expected,2015-06-04 00:00:00+02:00,2015-06-04 23:00:00+02:00,Corpus Christi (regional holiday)
+3,daily_residual,load_mw,24,below_expected,4.535,-5531.809,-9.709,daily load -9.7% vs expected,2015-09-21 00:00:00+02:00,2015-09-21 23:00:00+02:00,
+4,daily_residual,load_mw,24,below_expected,4.726,-4911.788,-10.12,daily load -10.1% vs expected,2016-04-16 00:00:00+02:00,2016-04-16 23:00:00+02:00,
+5,daily_residual,load_mw,24,below_expected,6.607,-8022.006,-14.162,daily load -14.2% vs expected,2016-05-26 00:00:00+02:00,2016-05-26 23:00:00+02:00,Corpus Christi (regional holiday)
+6,daily_residual,load_mw,24,below_expected,5.527,-5184.916,-11.841,daily load -11.8% vs expected,2016-09-18 00:00:00+02:00,2016-09-18 23:00:00+02:00,
+7,daily_residual,load_mw,24,below_expected,4.022,-5005.952,-8.607,daily load -8.6% vs expected,2016-10-31 00:00:00+01:00,2016-10-31 23:00:00+01:00,Reformation Day (regional holiday); bridge day next to a holiday
+8,daily_residual,load_mw,24,below_expected,6.235,-7996.466,-13.361,daily load -13.4% vs expected,2016-11-01 00:00:00+01:00,2016-11-01 23:00:00+01:00,All Saints' Day (regional holiday)
+9,daily_residual,load_mw,24,above_expected,4.093,5092.3,8.828,daily load +8.8% vs expected,2016-12-21 00:00:00+01:00,2016-12-21 23:00:00+01:00,
+10,daily_residual,load_mw,24,above_expected,4.736,5625.093,10.208,daily load +10.2% vs expected,2016-12-22 00:00:00+01:00,2016-12-22 23:00:00+01:00,
+11,daily_residual,load_mw,24,above_expected,4.24,4728.202,9.142,daily load +9.1% vs expected,2017-01-07 00:00:00+01:00,2017-01-07 23:00:00+01:00,
+12,daily_residual,load_mw,24,above_expected,3.757,3839.534,8.104,daily load +8.1% vs expected,2017-04-22 00:00:00+02:00,2017-04-22 23:00:00+02:00,one week after a holiday (model artefact: it uses last week's load as input)
+13,daily_residual,load_mw,24,above_expected,3.618,3358.844,7.806,daily load +7.8% vs expected,2017-04-23 00:00:00+02:00,2017-04-23 23:00:00+02:00,one week after a holiday (model artefact: it uses last week's load as input)
+14,daily_residual,load_mw,24,below_expected,4.797,-5721.387,-10.271,daily load -10.3% vs expected,2017-06-15 00:00:00+02:00,2017-06-15 23:00:00+02:00,Corpus Christi (regional holiday)
+15,daily_residual,load_mw,24,above_expected,3.59,4293.166,7.746,daily load +7.7% vs expected,2017-06-22 00:00:00+02:00,2017-06-22 23:00:00+02:00,one week after a holiday (model artefact: it uses last week's load as input)
+16,daily_residual,load_mw,24,above_expected,3.571,3480.244,7.705,daily load +7.7% vs expected,2017-10-31 00:00:00+01:00,2017-10-31 23:00:00+01:00,national public holiday
+17,daily_residual,load_mw,24,above_expected,4.06,5435.181,8.755,daily load +8.8% vs expected,2018-02-27 00:00:00+01:00,2018-02-27 23:00:00+01:00,
+18,daily_residual,load_mw,24,above_expected,4.016,4340.379,8.662,daily load +8.7% vs expected,2018-03-18 00:00:00+01:00,2018-03-18 23:00:00+01:00,
+19,daily_residual,load_mw,24,below_expected,4.001,-4809.347,-8.563,daily load -8.6% vs expected,2018-05-31 00:00:00+02:00,2018-05-31 23:00:00+02:00,Corpus Christi (regional holiday)
+20,daily_residual,load_mw,24,above_expected,4.29,5167.199,9.251,daily load +9.3% vs expected,2018-06-21 00:00:00+02:00,2018-06-21 23:00:00+02:00,
+21,daily_residual,load_mw,24,below_expected,4.162,-4270.391,-8.907,daily load -8.9% vs expected,2019-04-20 00:00:00+02:00,2019-04-20 23:00:00+02:00,Easter weekend
+22,daily_residual,load_mw,24,below_expected,4.669,-4373.379,-9.996,daily load -10.0% vs expected,2019-04-21 00:00:00+02:00,2019-04-21 23:00:00+02:00,Easter weekend
+23,daily_residual,load_mw,24,below_expected,6.532,-8086.554,-14.0,daily load -14.0% vs expected,2019-06-20 00:00:00+02:00,2019-06-20 23:00:00+02:00,Corpus Christi (regional holiday)
+24,daily_residual,load_mw,24,below_expected,3.814,-4660.702,-8.161,daily load -8.2% vs expected,2019-06-21 00:00:00+02:00,2019-06-21 23:00:00+02:00,bridge day next to a holiday
+25,daily_residual,load_mw,24,below_expected,4.349,-5296.656,-9.31,daily load -9.3% vs expected,2019-11-01 00:00:00+01:00,2019-11-01 23:00:00+01:00,All Saints' Day (regional holiday); bridge day next to a holiday
+26,daily_residual,load_mw,24,below_expected,3.559,-4272.277,-7.613,daily load -7.6% vs expected,2020-04-08 00:00:00+02:00,2020-04-08 23:00:00+02:00,coincides with COVID-19 restrictions
+27,daily_residual,load_mw,24,below_expected,6.986,-8037.871,-14.975,daily load -15.0% vs expected,2020-06-11 00:00:00+02:00,2020-06-11 23:00:00+02:00,Corpus Christi (regional holiday)
+28,daily_residual,load_mw,24,below_expected,4.269,-4817.718,-9.138,daily load -9.1% vs expected,2020-06-12 00:00:00+02:00,2020-06-12 23:00:00+02:00,bridge day next to a holiday
+29,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.617),2015-03-08 00:00:00+01:00,2015-03-08 23:00:00+01:00,
+30,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.632),2015-04-03 00:00:00+02:00,2015-04-03 23:00:00+02:00,national public holiday
+31,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.637),2015-09-21 00:00:00+02:00,2015-09-21 23:00:00+02:00,
+32,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.620),2015-09-22 00:00:00+02:00,2015-09-22 23:00:00+02:00,
+33,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.666),2016-01-01 00:00:00+01:00,2016-01-01 23:00:00+01:00,national public holiday; one week after a holiday (model artefact: it uses last week's load as input); Christmas-New Year period
+34,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.610),2016-01-02 00:00:00+01:00,2016-01-02 23:00:00+01:00,one week after a holiday (model artefact: it uses last week's load as input); Christmas-New Year period
+35,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.630),2016-01-10 00:00:00+01:00,2016-01-10 23:00:00+01:00,
+36,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.638),2016-05-05 00:00:00+02:00,2016-05-05 23:00:00+02:00,national public holiday
+37,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.643),2016-05-17 00:00:00+02:00,2016-05-17 23:00:00+02:00,
+38,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.650),2017-01-01 00:00:00+01:00,2017-01-01 23:00:00+01:00,national public holiday; one week after a holiday (model artefact: it uses last week's load as input); Christmas-New Year period
+39,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.675),2017-01-02 00:00:00+01:00,2017-01-02 23:00:00+01:00,bridge day next to a holiday; one week after a holiday (model artefact: it uses last week's load as input); Christmas-New Year period
+40,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.623),2017-01-22 00:00:00+01:00,2017-01-22 23:00:00+01:00,
+41,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.622),2017-03-19 00:00:00+01:00,2017-03-19 23:00:00+01:00,
+42,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.633),2017-04-29 00:00:00+02:00,2017-04-29 23:00:00+02:00,
+43,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.614),2018-01-01 00:00:00+01:00,2018-01-01 23:00:00+01:00,national public holiday; one week after a holiday (model artefact: it uses last week's load as input); Christmas-New Year period
+44,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.611),2018-02-25 00:00:00+01:00,2018-02-25 23:00:00+01:00,
+45,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.620),2018-03-04 00:00:00+01:00,2018-03-04 23:00:00+01:00,
+46,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.611),2018-03-30 00:00:00+02:00,2018-03-30 23:00:00+02:00,national public holiday
+47,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.636),2019-01-01 00:00:00+01:00,2019-01-01 23:00:00+01:00,national public holiday; one week after a holiday (model artefact: it uses last week's load as input); Christmas-New Year period
+48,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.619),2019-02-24 00:00:00+01:00,2019-02-24 23:00:00+01:00,
+49,daily_shape,load_mw,24,unusual_shape,,,,unusual 24-h load shape (isolation score 0.648),2020-01-01 00:00:00+01:00,2020-01-01 23:00:00+01:00,national public holiday; one week after a holiday (model artefact: it uses last week's load as input); Christmas-New Year period
+50,data_quality,wind_offshore_mw,5,stuck_value,,,,wind_offshore_mw constant at 524 MW for 5 h,2015-01-01 15:00:00+01:00,2015-01-01 19:00:00+01:00,national public holiday; one week after a holiday (model artefact: it uses last week's load as input); Christmas-New Year period
+51,data_quality,wind_offshore_mw,4,stuck_value,,,,wind_offshore_mw constant at 513 MW for 4 h,2015-01-03 04:00:00+01:00,2015-01-03 07:00:00+01:00,Christmas-New Year period
+52,data_quality,load_mw,1,unusual_ramp,8.739,,,hour-to-hour change -4289 MW (typical -2093 MW),2015-01-04 01:00:00+01:00,2015-01-04 01:00:00+01:00,Christmas-New Year period
+53,data_quality,wind_offshore_mw,5,stuck_value,,,,wind_offshore_mw constant at 535 MW for 5 h,2015-01-07 20:00:00+01:00,2015-01-08 00:00:00+01:00,one week after a holiday (model artefact: it uses last week's load as input)
+54,data_quality,load_mw,1,unusual_ramp,6.39,,,hour-to-hour change +875 MW (typical -1214 MW),2015-01-24 02:00:00+01:00,2015-01-24 02:00:00+01:00,
+55,data_quality,load_mw,1,unusual_ramp,8.477,,,hour-to-hour change -4163 MW (typical -1775 MW),2015-06-04 01:00:00+02:00,2015-06-04 01:00:00+02:00,Corpus Christi (regional holiday)
+56,data_quality,load_mw,1,unusual_ramp,9.308,,,hour-to-hour change +1058 MW (typical +7751 MW),2015-06-04 06:00:00+02:00,2015-06-04 06:00:00+02:00,Corpus Christi (regional holiday)
+57,data_quality,load_mw,1,unusual_ramp,6.137,,,hour-to-hour change -3492 MW (typical -380 MW),2015-08-30 12:00:00+02:00,2015-08-30 12:00:00+02:00,
+58,data_quality,load_mw,1,unusual_ramp,6.326,,,hour-to-hour change -2344 MW (typical -440 MW),2015-08-30 16:00:00+02:00,2015-08-30 16:00:00+02:00,
+59,data_quality,load_mw,2,unusual_ramp,11.667,,,hour-to-hour change -6191 MW (typical -1313 MW),2015-09-17 14:00:00+02:00,2015-09-17 15:00:00+02:00,
+60,data_quality,load_mw,1,unusual_ramp,27.216,,,hour-to-hour change -11353 MW (typical -358 MW),2015-09-21 12:00:00+02:00,2015-09-21 12:00:00+02:00,
+61,data_quality,load_mw,1,unusual_ramp,17.987,,,hour-to-hour change +10957 MW (typical +2664 MW),2015-09-22 08:00:00+02:00,2015-09-22 08:00:00+02:00,
+62,data_quality,load_mw,1,unusual_ramp,7.458,,,hour-to-hour change -4431 MW (typical -1313 MW),2015-09-22 14:00:00+02:00,2015-09-22 14:00:00+02:00,
+63,data_quality,load_mw,1,unusual_ramp,9.665,,,hour-to-hour change -187 MW (typical +3538 MW),2015-09-27 08:00:00+02:00,2015-09-27 08:00:00+02:00,
+64,data_quality,load_mw,1,unusual_ramp,7.966,,,hour-to-hour change +6151 MW (typical +1917 MW),2015-09-27 10:00:00+02:00,2015-09-27 10:00:00+02:00,
+65,data_quality,load_mw,2,unusual_ramp,13.055,,,hour-to-hour change -6381 MW (typical -662 MW),2015-10-16 12:00:00+02:00,2015-10-16 13:00:00+02:00,
+66,data_quality,load_mw,1,unusual_ramp,20.643,,,hour-to-hour change -6304 MW (typical +873 MW),2015-10-23 10:00:00+02:00,2015-10-23 10:00:00+02:00,
+67,data_quality,load_mw,1,unusual_ramp,7.812,,,hour-to-hour change +2157 MW (typical -1335 MW),2015-10-23 14:00:00+02:00,2015-10-23 14:00:00+02:00,
+68,data_quality,load_mw,2,unusual_ramp,22.254,,,hour-to-hour change -4000 MW (typical +445 MW),2015-10-26 03:00:00+01:00,2015-10-26 04:00:00+01:00,
+69,data_quality,load_mw,1,unusual_ramp,7.738,,,hour-to-hour change +3118 MW (typical +2705 MW),2015-10-31 07:00:00+01:00,2015-10-31 07:00:00+01:00,Reformation Day (regional holiday)
+70,data_quality,load_mw,1,unusual_ramp,7.072,,,hour-to-hour change -1005 MW (typical +2094 MW),2015-11-13 08:00:00+01:00,2015-11-13 08:00:00+01:00,
+71,data_quality,load_mw,2,unusual_ramp,6.987,,,hour-to-hour change -2572 MW (typical +298 MW),2015-11-24 09:00:00+01:00,2015-11-24 10:00:00+01:00,
+72,data_quality,load_mw,1,unusual_ramp,7.873,,,hour-to-hour change +5993 MW (typical +3431 MW),2016-01-10 09:00:00+01:00,2016-01-10 09:00:00+01:00,
+73,data_quality,load_mw,1,unusual_ramp,8.032,,,hour-to-hour change +5319 MW (typical +294 MW),2016-01-11 09:00:00+01:00,2016-01-11 09:00:00+01:00,
+74,data_quality,load_mw,2,unusual_ramp,6.907,,,hour-to-hour change -2457 MW (typical +515 MW),2016-01-11 11:00:00+01:00,2016-01-11 12:00:00+01:00,
+75,data_quality,load_mw,2,unusual_ramp,8.647,,,hour-to-hour change -4818 MW (typical -818 MW),2016-02-09 13:00:00+01:00,2016-02-09 14:00:00+01:00,
+76,data_quality,load_mw,1,unusual_ramp,8.65,,,hour-to-hour change +6044 MW (typical +2972 MW),2016-04-16 09:00:00+02:00,2016-04-16 09:00:00+02:00,
+77,data_quality,load_mw,2,unusual_ramp,9.508,,,hour-to-hour change -4378 MW (typical -1234 MW),2016-04-26 15:00:00+02:00,2016-04-26 16:00:00+02:00,
+78,data_quality,load_mw,2,unusual_ramp,7.658,,,hour-to-hour change -4127 MW (typical -437 MW),2016-06-03 12:00:00+02:00,2016-06-03 13:00:00+02:00,
+79,data_quality,load_mw,1,unusual_ramp,6.963,,,hour-to-hour change +3296 MW (typical +8122 MW),2016-11-01 06:00:00+01:00,2016-11-01 06:00:00+01:00,All Saints' Day (regional holiday)
+80,data_quality,load_mw,1,unusual_ramp,9.244,,,hour-to-hour change -5609 MW (typical +284 MW),2016-12-08 09:00:00+01:00,2016-12-08 09:00:00+01:00,
+81,data_quality,load_mw,1,unusual_ramp,9.506,,,hour-to-hour change +1625 MW (typical -785 MW),2017-03-06 02:00:00+01:00,2017-03-06 02:00:00+01:00,
+82,data_quality,load_mw,1,unusual_ramp,6.076,,,hour-to-hour change +839 MW (typical -1738 MW),2017-03-19 14:00:00+01:00,2017-03-19 14:00:00+01:00,
+83,data_quality,load_mw,2,unusual_ramp,7.41,,,hour-to-hour change -258 MW (typical +2783 MW),2017-06-15 05:00:00+02:00,2017-06-15 06:00:00+02:00,Corpus Christi (regional holiday)
+84,data_quality,load_mw,1,unusual_ramp,8.945,,,hour-to-hour change +6284 MW (typical +3446 MW),2017-07-25 08:00:00+02:00,2017-07-25 08:00:00+02:00,
+85,data_quality,load_mw,1,unusual_ramp,6.261,,,hour-to-hour change +432 MW (typical +3384 MW),2018-08-01 08:00:00+02:00,2018-08-01 08:00:00+02:00,
+86,data_quality,load_mw,1,unusual_ramp,7.222,,,hour-to-hour change +3116 MW (typical +8122 MW),2018-11-01 06:00:00+01:00,2018-11-01 06:00:00+01:00,All Saints' Day (regional holiday)
+87,data_quality,load_mw,1,unusual_ramp,9.765,,,hour-to-hour change +6282 MW (typical +3444 MW),2018-11-17 08:00:00+01:00,2018-11-17 08:00:00+01:00,
+88,data_quality,load_mw,2,unusual_ramp,8.447,,,hour-to-hour change -854 MW (typical +2783 MW),2019-06-20 05:00:00+02:00,2019-06-20 06:00:00+02:00,Corpus Christi (regional holiday)
+89,data_quality,solar_mw,5,stuck_value,,,,solar_mw constant at 20 MW for 5 h,2019-08-27 23:00:00+02:00,2019-08-28 03:00:00+02:00,
+90,data_quality,load_mw,1,unusual_ramp,6.412,,,hour-to-hour change +714 MW (typical -403 MW),2019-09-28 03:00:00+02:00,2019-09-28 03:00:00+02:00,
+91,data_quality,load_mw,1,unusual_ramp,8.798,,,hour-to-hour change +2024 MW (typical +8122 MW),2019-11-01 06:00:00+01:00,2019-11-01 06:00:00+01:00,All Saints' Day (regional holiday); bridge day next to a holiday
+92,data_quality,load_mw,2,unusual_ramp,9.233,,,hour-to-hour change +2004 MW (typical +7751 MW),2020-06-11 06:00:00+02:00,2020-06-11 07:00:00+02:00,Corpus Christi (regional holiday)
+93,data_quality,load_mw,1,unusual_ramp,6.004,,,hour-to-hour change +3408 MW (typical +1423 MW),2020-07-06 09:00:00+02:00,2020-07-06 09:00:00+02:00,
+94,data_quality,load_mw,1,unusual_ramp,6.356,,,hour-to-hour change -2836 MW (typical -1102 MW),2020-07-10 15:00:00+02:00,2020-07-10 15:00:00+02:00,
+95,data_quality,load_mw,1,unusual_ramp,6.709,,,hour-to-hour change -3680 MW (typical -1263 MW),2020-08-28 14:00:00+02:00,2020-08-28 14:00:00+02:00,
+96,demand_residual,load_mw,1,above_expected,4.05,5409.152,10.971,load +11.0% vs expected over 1 h,2015-03-01 13:00:00+01:00,2015-03-01 13:00:00+01:00,
+97,demand_residual,load_mw,1,above_expected,4.149,5542.181,8.382,load +8.4% vs expected over 1 h,2015-03-31 11:00:00+02:00,2015-03-31 11:00:00+02:00,
+98,demand_residual,load_mw,1,above_expected,4.336,5791.736,10.079,load +10.1% vs expected over 1 h,2015-04-02 07:00:00+02:00,2015-04-02 07:00:00+02:00,
+99,demand_residual,load_mw,1,below_expected,4.278,-5714.164,-12.361,load -12.4% vs expected over 1 h,2015-04-03 06:00:00+02:00,2015-04-03 06:00:00+02:00,national public holiday
+100,demand_residual,load_mw,1,below_expected,5.063,-6762.325,-15.941,load -15.9% vs expected over 1 h,2015-04-06 06:00:00+02:00,2015-04-06 06:00:00+02:00,national public holiday
+101,demand_residual,load_mw,1,below_expected,5.094,-6803.909,-15.918,load -15.9% vs expected over 1 h,2015-05-01 06:00:00+02:00,2015-05-01 06:00:00+02:00,national public holiday
+102,demand_residual,load_mw,2,below_expected,4.866,-6223.307,-11.411,load -11.4% vs expected over 2 h,2015-05-15 06:00:00+02:00,2015-05-15 07:00:00+02:00,bridge day next to a holiday
+103,demand_residual,load_mw,17,below_expected,9.56,-10724.768,-17.859,load -17.9% vs expected over 17 h,2015-06-04 05:00:00+02:00,2015-06-04 21:00:00+02:00,Corpus Christi (regional holiday)
+104,demand_residual,load_mw,3,below_expected,4.987,-6265.928,-12.125,load -12.1% vs expected over 3 h,2015-06-05 05:00:00+02:00,2015-06-05 07:00:00+02:00,bridge day next to a holiday
+105,demand_residual,load_mw,20,below_expected,8.815,-9753.156,-17.268,load -17.3% vs expected over 20 h,2015-09-21 12:00:00+02:00,2015-09-22 07:00:00+02:00,
+106,demand_residual,load_mw,1,below_expected,4.283,-5720.774,-13.191,load -13.2% vs expected over 1 h,2015-09-27 08:00:00+02:00,2015-09-27 08:00:00+02:00,
+107,demand_residual,load_mw,5,above_expected,5.5,6526.506,11.536,load +11.5% vs expected over 5 h,2015-10-02 06:00:00+02:00,2015-10-02 10:00:00+02:00,bridge day next to a holiday
+108,demand_residual,load_mw,1,below_expected,4.535,-6057.12,-10.182,load -10.2% vs expected over 1 h,2015-10-02 13:00:00+02:00,2015-10-02 13:00:00+02:00,bridge day next to a holiday
+109,demand_residual,load_mw,3,below_expected,7.127,-7917.479,-11.519,load -11.5% vs expected over 3 h,2015-10-23 10:00:00+02:00,2015-10-23 12:00:00+02:00,
+110,demand_residual,load_mw,1,below_expected,5.162,-6895.06,-15.992,load -16.0% vs expected over 1 h,2015-10-26 03:00:00+01:00,2015-10-26 03:00:00+01:00,
+111,demand_residual,load_mw,2,below_expected,4.422,-5856.684,-10.101,load -10.1% vs expected over 2 h,2015-10-26 05:00:00+01:00,2015-10-26 06:00:00+01:00,
+112,demand_residual,load_mw,2,above_expected,5.227,6250.528,9.94,load +9.9% vs expected over 2 h,2015-11-02 17:00:00+01:00,2015-11-02 18:00:00+01:00,bridge day next to a holiday
+113,demand_residual,load_mw,3,below_expected,4.211,-5495.398,-8.044,load -8.0% vs expected over 3 h,2015-12-22 09:00:00+01:00,2015-12-22 11:00:00+01:00,
+114,demand_residual,load_mw,1,below_expected,5.068,-6768.705,-13.535,load -13.5% vs expected over 1 h,2015-12-24 07:00:00+01:00,2015-12-24 07:00:00+01:00,Christmas-New Year period
+115,demand_residual,load_mw,1,below_expected,4.344,-5802.844,-11.095,load -11.1% vs expected over 1 h,2015-12-24 15:00:00+01:00,2015-12-24 15:00:00+01:00,Christmas-New Year period
+116,demand_residual,load_mw,1,below_expected,6.256,-8094.579,-18.716,load -18.7% vs expected over 1 h,2016-01-01 06:00:00+01:00,2016-01-01 06:00:00+01:00,national public holiday; one week after a holiday (model artefact: it uses last week's load as input); Christmas-New Year period
+117,demand_residual,load_mw,3,above_expected,4.966,6235.588,13.391,load +13.4% vs expected over 3 h,2016-01-02 13:00:00+01:00,2016-01-02 15:00:00+01:00,one week after a holiday (model artefact: it uses last week's load as input); Christmas-New Year period
+118,demand_residual,load_mw,2,below_expected,4.274,-5452.09,-12.416,load -12.4% vs expected over 2 h,2016-01-10 07:00:00+01:00,2016-01-10 08:00:00+01:00,
+119,demand_residual,load_mw,2,above_expected,6.59,7570.026,11.151,load +11.2% vs expected over 2 h,2016-01-11 09:00:00+01:00,2016-01-11 10:00:00+01:00,
+120,demand_residual,load_mw,2,above_expected,6.213,6875.081,10.768,load +10.8% vs expected over 2 h,2016-01-22 07:00:00+01:00,2016-01-22 08:00:00+01:00,
+121,demand_residual,load_mw,1,below_expected,4.162,-5384.913,-7.571,load -7.6% vs expected over 1 h,2016-02-09 13:00:00+01:00,2016-02-09 13:00:00+01:00,
+122,demand_residual,load_mw,1,above_expected,4.115,5323.939,7.849,load +7.8% vs expected over 1 h,2016-03-01 13:00:00+01:00,2016-03-01 13:00:00+01:00,
+123,demand_residual,load_mw,1,below_expected,4.388,-5676.759,-11.736,load -11.7% vs expected over 1 h,2016-03-29 00:00:00+02:00,2016-03-29 00:00:00+02:00,
+124,demand_residual,load_mw,1,below_expected,4.368,-5651.295,-12.805,load -12.8% vs expected over 1 h,2016-04-16 06:00:00+02:00,2016-04-16 06:00:00+02:00,
+125,demand_residual,load_mw,5,below_expected,5.539,-6675.865,-12.825,load -12.8% vs expected over 5 h,2016-04-16 12:00:00+02:00,2016-04-16 16:00:00+02:00,
+126,demand_residual,load_mw,3,below_expected,4.683,-5832.533,-12.673,load -12.7% vs expected over 3 h,2016-04-17 13:00:00+02:00,2016-04-17 15:00:00+02:00,
+127,demand_residual,load_mw,1,below_expected,5.098,-6596.363,-16.235,load -16.2% vs expected over 1 h,2016-05-17 01:00:00+02:00,2016-05-17 01:00:00+02:00,
+128,demand_residual,load_mw,2,below_expected,4.358,-5627.372,-9.164,load -9.2% vs expected over 2 h,2016-05-17 07:00:00+02:00,2016-05-17 08:00:00+02:00,
+129,demand_residual,load_mw,17,below_expected,9.934,-10164.439,-16.594,load -16.6% vs expected over 17 h,2016-05-26 05:00:00+02:00,2016-05-26 21:00:00+02:00,Corpus Christi (regional holiday)
+130,demand_residual,load_mw,2,below_expected,4.515,-5548.461,-9.637,load -9.6% vs expected over 2 h,2016-05-27 06:00:00+02:00,2016-05-27 07:00:00+02:00,bridge day next to a holiday
+131,demand_residual,load_mw,3,above_expected,5.045,6100.335,10.646,load +10.6% vs expected over 3 h,2016-06-16 07:00:00+02:00,2016-06-16 09:00:00+02:00,
+132,demand_residual,load_mw,1,above_expected,4.254,5503.465,9.17,load +9.2% vs expected over 1 h,2016-06-16 14:00:00+02:00,2016-06-16 14:00:00+02:00,
+133,demand_residual,load_mw,4,below_expected,5.355,-6242.637,-14.367,load -14.4% vs expected over 4 h,2016-09-17 21:00:00+02:00,2016-09-18 00:00:00+02:00,
+134,demand_residual,load_mw,1,below_expected,4.167,-5391.801,-14.576,load -14.6% vs expected over 1 h,2016-09-18 02:00:00+02:00,2016-09-18 02:00:00+02:00,
+135,demand_residual,load_mw,1,below_expected,4.133,-5347.431,-14.406,load -14.4% vs expected over 1 h,2016-09-18 05:00:00+02:00,2016-09-18 05:00:00+02:00,
+136,demand_residual,load_mw,9,below_expected,6.052,-6572.989,-14.012,load -14.0% vs expected over 9 h,2016-09-18 08:00:00+02:00,2016-09-18 16:00:00+02:00,
+137,demand_residual,load_mw,13,below_expected,6.394,-6384.79,-10.14,load -10.1% vs expected over 13 h,2016-10-31 05:00:00+01:00,2016-10-31 17:00:00+01:00,Reformation Day (regional holiday); bridge day next to a holiday
+138,demand_residual,load_mw,17,below_expected,11.156,-9950.027,-15.471,load -15.5% vs expected over 17 h,2016-11-01 04:00:00+01:00,2016-11-01 20:00:00+01:00,All Saints' Day (regional holiday)
+139,demand_residual,load_mw,2,above_expected,4.398,5591.364,9.458,load +9.5% vs expected over 2 h,2016-11-04 19:00:00+01:00,2016-11-04 20:00:00+01:00,
+140,demand_residual,load_mw,1,below_expected,4.568,-5910.297,-8.094,load -8.1% vs expected over 1 h,2016-12-08 09:00:00+01:00,2016-12-08 09:00:00+01:00,
+141,demand_residual,load_mw,5,above_expected,5.483,6247.753,9.878,load +9.9% vs expected over 5 h,2016-12-21 07:00:00+01:00,2016-12-21 11:00:00+01:00,
+142,demand_residual,load_mw,7,above_expected,4.915,5951.094,9.394,load +9.4% vs expected over 7 h,2016-12-21 13:00:00+01:00,2016-12-21 19:00:00+01:00,
+143,demand_residual,load_mw,1,above_expected,4.07,5266.24,9.322,load +9.3% vs expected over 1 h,2016-12-21 21:00:00+01:00,2016-12-21 21:00:00+01:00,
+144,demand_residual,load_mw,13,above_expected,6.709,7430.083,12.432,load +12.4% vs expected over 13 h,2016-12-22 07:00:00+01:00,2016-12-22 19:00:00+01:00,
+145,demand_residual,load_mw,3,above_expected,5.27,6078.825,13.562,load +13.6% vs expected over 3 h,2016-12-25 10:00:00+01:00,2016-12-25 12:00:00+01:00,national public holiday; Christmas-New Year period
+146,demand_residual,load_mw,3,above_expected,4.152,5462.191,11.617,load +11.6% vs expected over 3 h,2017-01-07 00:00:00+01:00,2017-01-07 02:00:00+01:00,
+147,demand_residual,load_mw,1,above_expected,4.065,5471.647,9.669,load +9.7% vs expected over 1 h,2017-01-07 12:00:00+01:00,2017-01-07 12:00:00+01:00,
+148,demand_residual,load_mw,2,above_expected,4.1,5494.577,10.23,load +10.2% vs expected over 2 h,2017-01-07 14:00:00+01:00,2017-01-07 15:00:00+01:00,
+149,demand_residual,load_mw,1,above_expected,4.068,5475.646,10.332,load +10.3% vs expected over 1 h,2017-01-07 20:00:00+01:00,2017-01-07 20:00:00+01:00,
+150,demand_residual,load_mw,4,above_expected,4.994,6115.374,12.703,load +12.7% vs expected over 4 h,2017-03-19 14:00:00+01:00,2017-03-19 17:00:00+01:00,
+151,demand_residual,load_mw,1,above_expected,6.48,8721.586,17.68,load +17.7% vs expected over 1 h,2017-03-27 06:00:00+02:00,2017-03-27 06:00:00+02:00,
+152,demand_residual,load_mw,1,above_expected,5.025,6763.134,12.792,load +12.8% vs expected over 1 h,2017-03-28 06:00:00+02:00,2017-03-28 06:00:00+02:00,
+153,demand_residual,load_mw,1,above_expected,4.557,6134.39,13.219,load +13.2% vs expected over 1 h,2017-04-18 23:00:00+02:00,2017-04-18 23:00:00+02:00,
+154,demand_residual,load_mw,4,below_expected,4.515,-5724.68,-10.675,load -10.7% vs expected over 4 h,2017-04-29 13:00:00+02:00,2017-04-29 16:00:00+02:00,
+155,demand_residual,load_mw,1,below_expected,5.101,-6865.548,-15.66,load -15.7% vs expected over 1 h,2017-05-01 06:00:00+02:00,2017-05-01 06:00:00+02:00,national public holiday
+156,demand_residual,load_mw,13,below_expected,7.491,-8128.324,-13.331,load -13.3% vs expected over 13 h,2017-06-15 06:00:00+02:00,2017-06-15 18:00:00+02:00,Corpus Christi (regional holiday)
+157,demand_residual,load_mw,1,above_expected,4.061,5466.618,8.436,load +8.4% vs expected over 1 h,2017-06-22 11:00:00+02:00,2017-06-22 11:00:00+02:00,one week after a holiday (model artefact: it uses last week's load as input)
+158,demand_residual,load_mw,2,above_expected,5.521,6948.751,11.22,load +11.2% vs expected over 2 h,2017-06-22 14:00:00+02:00,2017-06-22 15:00:00+02:00,one week after a holiday (model artefact: it uses last week's load as input)
+159,demand_residual,load_mw,1,above_expected,4.343,5845.985,10.074,load +10.1% vs expected over 1 h,2017-06-22 19:00:00+02:00,2017-06-22 19:00:00+02:00,one week after a holiday (model artefact: it uses last week's load as input)
+160,demand_residual,load_mw,2,above_expected,4.254,5626.439,13.055,load +13.1% vs expected over 2 h,2017-06-23 04:00:00+02:00,2017-06-23 05:00:00+02:00,
+161,demand_residual,load_mw,5,below_expected,4.817,-6105.038,-9.626,load -9.6% vs expected over 5 h,2017-10-30 06:00:00+01:00,2017-10-30 10:00:00+01:00,bridge day next to a holiday
+162,demand_residual,load_mw,1,below_expected,4.019,-5409.831,-8.051,load -8.1% vs expected over 1 h,2017-10-30 17:00:00+01:00,2017-10-30 17:00:00+01:00,bridge day next to a holiday
+163,demand_residual,load_mw,1,above_expected,4.391,5909.949,15.905,load +15.9% vs expected over 1 h,2017-10-31 05:00:00+01:00,2017-10-31 05:00:00+01:00,national public holiday
+164,demand_residual,load_mw,2,above_expected,4.443,5946.579,12.598,load +12.6% vs expected over 2 h,2017-10-31 11:00:00+01:00,2017-10-31 12:00:00+01:00,national public holiday
+165,demand_residual,load_mw,3,above_expected,4.793,6132.759,12.565,load +12.6% vs expected over 3 h,2017-10-31 17:00:00+01:00,2017-10-31 19:00:00+01:00,national public holiday
+166,demand_residual,load_mw,2,above_expected,4.865,5975.509,10.397,load +10.4% vs expected over 2 h,2017-11-01 11:00:00+01:00,2017-11-01 12:00:00+01:00,All Saints' Day (regional holiday)
+167,demand_residual,load_mw,2,above_expected,5.862,7244.974,12.754,load +12.8% vs expected over 2 h,2017-11-01 16:00:00+01:00,2017-11-01 17:00:00+01:00,All Saints' Day (regional holiday)
+168,demand_residual,load_mw,3,above_expected,4.373,5704.242,9.353,load +9.4% vs expected over 3 h,2017-11-02 08:00:00+01:00,2017-11-02 10:00:00+01:00,
+169,demand_residual,load_mw,3,above_expected,5.031,6388.288,10.4,load +10.4% vs expected over 3 h,2017-11-02 12:00:00+01:00,2017-11-02 14:00:00+01:00,
+170,demand_residual,load_mw,2,above_expected,5.416,7248.09,11.911,load +11.9% vs expected over 2 h,2017-11-02 17:00:00+01:00,2017-11-02 18:00:00+01:00,
+171,demand_residual,load_mw,1,above_expected,4.984,8436.784,20.933,load +20.9% vs expected over 1 h,2018-03-30 00:00:00+02:00,2018-03-30 00:00:00+02:00,national public holiday
+172,demand_residual,load_mw,3,below_expected,4.879,-7755.769,-13.526,load -13.5% vs expected over 3 h,2018-05-31 06:00:00+02:00,2018-05-31 08:00:00+02:00,Corpus Christi (regional holiday)
+173,demand_residual,load_mw,4,below_expected,4.982,-7975.258,-12.27,load -12.3% vs expected over 4 h,2018-05-31 10:00:00+02:00,2018-05-31 13:00:00+02:00,Corpus Christi (regional holiday)
+174,demand_residual,load_mw,10,above_expected,4.733,7506.105,12.128,load +12.1% vs expected over 10 h,2018-06-21 07:00:00+02:00,2018-06-21 16:00:00+02:00,
+175,demand_residual,load_mw,1,above_expected,4.047,6849.911,11.849,load +11.8% vs expected over 1 h,2018-06-21 19:00:00+02:00,2018-06-21 19:00:00+02:00,
+176,demand_residual,load_mw,1,below_expected,4.116,-6967.08,-11.714,load -11.7% vs expected over 1 h,2018-11-01 07:00:00+01:00,2018-11-01 07:00:00+01:00,All Saints' Day (regional holiday)
+177,demand_residual,load_mw,1,above_expected,4.661,6922.877,12.826,load +12.8% vs expected over 1 h,2019-04-02 06:00:00+02:00,2019-04-02 06:00:00+02:00,
+178,demand_residual,load_mw,1,below_expected,4.199,-6236.741,-13.942,load -13.9% vs expected over 1 h,2019-04-20 00:00:00+02:00,2019-04-20 00:00:00+02:00,Easter weekend
+179,demand_residual,load_mw,1,above_expected,4.108,6100.918,14.495,load +14.5% vs expected over 1 h,2019-04-30 04:00:00+02:00,2019-04-30 04:00:00+02:00,
+180,demand_residual,load_mw,16,below_expected,8.735,-10442.96,-16.697,load -16.7% vs expected over 16 h,2019-06-20 06:00:00+02:00,2019-06-20 21:00:00+02:00,Corpus Christi (regional holiday)
+181,demand_residual,load_mw,2,below_expected,4.375,-6280.448,-10.172,load -10.2% vs expected over 2 h,2019-06-21 07:00:00+02:00,2019-06-21 08:00:00+02:00,bridge day next to a holiday
+182,demand_residual,load_mw,9,below_expected,7.168,-8329.974,-13.444,load -13.4% vs expected over 9 h,2019-11-01 06:00:00+01:00,2019-11-01 14:00:00+01:00,All Saints' Day (regional holiday); bridge day next to a holiday
+183,demand_residual,load_mw,1,below_expected,5.13,-7618.403,-14.142,load -14.1% vs expected over 1 h,2019-12-23 06:00:00+01:00,2019-12-23 06:00:00+01:00,
+184,demand_residual,load_mw,1,below_expected,4.425,-6571.707,-10.93,load -10.9% vs expected over 1 h,2019-12-23 08:00:00+01:00,2019-12-23 08:00:00+01:00,
+185,demand_residual,load_mw,1,below_expected,5.047,-7495.085,-11.912,load -11.9% vs expected over 1 h,2019-12-23 10:00:00+01:00,2019-12-23 10:00:00+01:00,
+186,demand_residual,load_mw,1,below_expected,4.319,-6413.62,-12.203,load -12.2% vs expected over 1 h,2019-12-24 20:00:00+01:00,2019-12-24 20:00:00+01:00,Christmas-New Year period
+187,demand_residual,load_mw,1,below_expected,4.635,-6778.989,-10.227,load -10.2% vs expected over 1 h,2020-01-06 08:00:00+01:00,2020-01-06 08:00:00+01:00,Epiphany (regional holiday); Christmas-New Year period
+188,demand_residual,load_mw,1,above_expected,4.453,6512.14,10.691,load +10.7% vs expected over 1 h,2020-01-13 07:00:00+01:00,2020-01-13 07:00:00+01:00,one week after a holiday (model artefact: it uses last week's load as input)
+189,demand_residual,load_mw,1,below_expected,4.068,-5949.163,-9.847,load -9.8% vs expected over 1 h,2020-03-20 06:00:00+01:00,2020-03-20 06:00:00+01:00,coincides with COVID-19 restrictions
+190,demand_residual,load_mw,1,below_expected,4.362,-6379.098,-9.839,load -9.8% vs expected over 1 h,2020-03-24 07:00:00+01:00,2020-03-24 07:00:00+01:00,coincides with COVID-19 restrictions
+191,demand_residual,load_mw,1,below_expected,4.057,-5933.628,-8.855,load -8.9% vs expected over 1 h,2020-03-24 09:00:00+01:00,2020-03-24 09:00:00+01:00,coincides with COVID-19 restrictions
+192,demand_residual,load_mw,3,below_expected,4.682,-6419.465,-9.896,load -9.9% vs expected over 3 h,2020-03-24 15:00:00+01:00,2020-03-24 17:00:00+01:00,coincides with COVID-19 restrictions
+193,demand_residual,load_mw,1,below_expected,4.373,-6394.912,-9.878,load -9.9% vs expected over 1 h,2020-03-25 15:00:00+01:00,2020-03-25 15:00:00+01:00,coincides with COVID-19 restrictions
+194,demand_residual,load_mw,2,below_expected,4.388,-6393.601,-10.296,load -10.3% vs expected over 2 h,2020-03-26 06:00:00+01:00,2020-03-26 07:00:00+01:00,coincides with COVID-19 restrictions
+195,demand_residual,load_mw,2,below_expected,5.116,-6904.658,-11.118,load -11.1% vs expected over 2 h,2020-03-27 06:00:00+01:00,2020-03-27 07:00:00+01:00,coincides with COVID-19 restrictions
+196,demand_residual,load_mw,2,above_expected,4.577,6641.371,14.512,load +14.5% vs expected over 2 h,2020-03-29 16:00:00+02:00,2020-03-29 17:00:00+02:00,clock-change day; coincides with COVID-19 restrictions
+197,demand_residual,load_mw,1,below_expected,4.024,-5885.031,-8.909,load -8.9% vs expected over 1 h,2020-03-31 09:00:00+02:00,2020-03-31 09:00:00+02:00,coincides with COVID-19 restrictions
+198,demand_residual,load_mw,2,below_expected,4.522,-6369.217,-9.615,load -9.6% vs expected over 2 h,2020-03-31 13:00:00+02:00,2020-03-31 14:00:00+02:00,coincides with COVID-19 restrictions
+199,demand_residual,load_mw,1,below_expected,4.732,-6920.589,-10.972,load -11.0% vs expected over 1 h,2020-03-31 16:00:00+02:00,2020-03-31 16:00:00+02:00,coincides with COVID-19 restrictions
+200,demand_residual,load_mw,2,below_expected,4.335,-6332.872,-10.661,load -10.7% vs expected over 2 h,2020-04-09 19:00:00+02:00,2020-04-09 20:00:00+02:00,coincides with COVID-19 restrictions
+201,demand_residual,load_mw,1,below_expected,4.354,-6367.346,-15.054,load -15.1% vs expected over 1 h,2020-04-10 06:00:00+02:00,2020-04-10 06:00:00+02:00,national public holiday; coincides with COVID-19 restrictions
+202,demand_residual,load_mw,2,below_expected,4.843,-6627.31,-15.549,load -15.5% vs expected over 2 h,2020-05-01 06:00:00+02:00,2020-05-01 07:00:00+02:00,national public holiday; coincides with COVID-19 restrictions
+203,demand_residual,load_mw,1,below_expected,4.33,-6333.413,-14.989,load -15.0% vs expected over 1 h,2020-05-21 06:00:00+02:00,2020-05-21 06:00:00+02:00,national public holiday; coincides with COVID-19 restrictions
+204,demand_residual,load_mw,16,below_expected,8.425,-10046.964,-17.199,load -17.2% vs expected over 16 h,2020-06-11 06:00:00+02:00,2020-06-11 21:00:00+02:00,Corpus Christi (regional holiday)
+205,demand_residual,load_mw,3,below_expected,4.956,-6483.895,-10.392,load -10.4% vs expected over 3 h,2020-06-12 10:00:00+02:00,2020-06-12 12:00:00+02:00,bridge day next to a holiday

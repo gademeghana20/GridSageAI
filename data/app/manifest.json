@@ -1,0 +1,22 @@
+{
+  "built_at_utc": "2026-11-29T09:44:32+00:00",
+  "source": "Open Power System Data, time series 2020-10-06 (hourly); original source ENTSO-E Transparency Platform",
+  "source_url": "https://data.open-power-system-data.org/time_series/2020-10-06",
+  "raw_sha256": "6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8",
+  "scope": "Germany national load, wind, solar; day-ahead price for DE-LU (from 2018-09-30)",
+  "coverage_utc": [
+    "2015-01-01 00:00:00+00:00",
+    "2020-09-30 23:00:00+00:00"
+  ],
+  "license_status": "Re-used under the ENTSO-E Transparency Platform terms (June 2015 version reviewed): source attribution to ENTSO-E required, no endorsement implied. OPSD citation given. See docs/dataset_documentation.md.",
+  "rows": {
+    "anomaly_events": 205,
+    "anomaly_injection": 30,
+    "anomaly_scores": 50400,
+    "daily": 2101,
+    "forecast_metrics": 21,
+    "forecasts": 15335,
+    "hourly": 50400,
+    "kpis_by_year": 6
+  }
+}
