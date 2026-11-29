@@ -2,6 +2,9 @@
 
 **An end-to-end analytics project on Germany's national power grid.** Six years of hourly data (50,400 hours, 2015 – Sep 2020) are turned into demand patterns, day-ahead forecasts, anomaly alerts and an AI analyst, all presented in an interactive web dashboard.
 
+### 🔴 Live demo: **[gridsageai-w7x9.netlify.app](https://gridsageai-w7x9.netlify.app)**
+Click **Use demo account** on the sign-in page to explore.
+
 ![GridSage AI overview](docs/images/overview.png)
 
 **Built with:** Python · SQL Server · pandas · scikit-learn · statsmodels · FastAPI · Claude API · React · TypeScript · Tailwind CSS · Recharts
