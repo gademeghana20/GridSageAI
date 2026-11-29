@@ -1,40 +1,135 @@
-# GridSage AI
+# GridSage AI — Energy Demand Intelligence
 
-Energy demand intelligence for Germany's national electricity grid. The project covers hourly data from 2015 to September 2020: cleaning, a SQL Server database, statistical analysis, day-ahead forecasting, anomaly detection, a professional **React + TypeScript website**, a read-only REST API and an AI Energy Analyst (Claude) that answers questions using only fixed, read-only data tools.
+**An end-to-end analytics project on Germany's national power grid.** Six years of hourly data (50,400 hours, 2015 – Sep 2020) are turned into demand patterns, day-ahead forecasts, anomaly alerts and an AI analyst, all presented in an interactive web dashboard.
 
-All results are historical back-tests on public data. Nothing here is a live forecast.
+![GridSage AI overview](docs/images/overview.png)
 
-## Highlights
-- **Data:** Open Power System Data (OPSD) time series, version 2020-10-06; original source ENTSO-E Transparency Platform. The raw file is checked against the published SHA-256 checksum. It is re-used under the ENTSO-E Transparency Platform terms, with attribution (see `docs/dataset_documentation.md`). This project is not affiliated with or endorsed by ENTSO-E or OPSD.
-- **Database:** SQL Server (LocalDB) star schema with analytical views. 22 reconciliation checks run against Python and the raw file.
-- **Analysis:** three demand cycles, and weekends about 18% lower than weekdays (paired test, 299 weeks). Price tracks residual load (ρ = 0.82).
-- **Forecasting:** gradient boosting under a strict information rule (no data after day D-2, verified by a leakage check). MAPE 2.34% in 2019, against 3.52% for the official ENTSO-E day-ahead forecast. The context and limitations are in `docs/forecasting_methodology.md`.
-- **Anomalies:** a leave-one-year-out expected-load model with robust z-scores, plus IsolationForest and data-quality rules. 0.71% of hours are flagged, and regional holidays are the most common explanation.
-- **Website:** React 18 + TypeScript, Vite, Tailwind CSS and Recharts. Six pages: Overview, Demand patterns, Forecasting, Anomalies, AI Analyst and Methodology. Light and dark themes, a table view for every chart, and a mobile layout. It is a static site built from pre-computed, test-verified JSON. See `docs/web_app.md`.
-- **AI Energy Analyst:** Claude (`claude-opus-5-5`) answers questions by calling 9 fixed, read-only tools. It never writes SQL, every number comes from a lookup, and every lookup is shown with the answer. See `docs/ai_analyst.md`.
+**Built with:** Python · SQL Server · pandas · scikit-learn · statsmodels · FastAPI · Claude API · React · TypeScript · Tailwind CSS · Recharts
 
-## Project layout
+---
+
+## Key results
+
+| | Finding |
+|---|---|
+| ⚡ **Demand** | Germany used **490 TWh** in 2019. The peak was **77.5 GW**, on 13 Dec 2017. |
+| 📅 **Patterns** | Demand follows three cycles: daily (peaks around 11:00), weekly (weekends about **18% lower**, in 99% of weeks) and yearly (February highest, May lowest). |
+| 🌬️ **Renewables** | Wind + solar grew from **23%** of demand (2015) to **39%** (Jan–Sep 2020). |
+| 💶 **Prices** | Day-ahead prices follow *residual* load (load − wind − solar), rank correlation **0.82**, far more than total load (0.54). |
+| 📈 **Forecasting** | The gradient-boosting model reached **2.34% MAPE** on the unseen 2019 test year, against **3.52%** for the official ENTSO-E forecast. Much of that gap comes from the official forecast running ~1.3 GW low that year; in 2018 the two were close (2.66% vs 2.78%). |
+| 🚨 **Anomalies** | **353 unusual hours** (0.71%) were detected. 55% of demand events match a calendar event, most often regional holidays such as Corpus Christi. |
+
+All figures are observed historical data. Relationships shown are associations, not proven causes.
+
+---
+
+## Screenshots
+
+| Demand patterns | Forecasting |
+|---|---|
+| ![Demand patterns](docs/images/patterns.png) | ![Forecasting](docs/images/forecasting.png) |
+| **Anomaly detection** | **Methodology** |
+| ![Anomalies](docs/images/anomalies.png) | ![Methodology](docs/images/methodology.png) |
+
+| Dark mode | Mobile |
+|---|---|
+| ![Dark mode](docs/images/overview-dark.png) | <img src="docs/images/mobile.png" alt="Mobile" width="260"> |
+
+---
+
+## What the project covers
+
+1. **Data ingestion.** The hourly OPSD time series is downloaded and verified against its published SHA-256 checksum.
+2. **Data cleaning.** Germany's 7 relevant columns are kept and impossible night-time solar values removed. Only short gaps (≤ 3 h) are filled, and every change is flagged. Clock-change days are handled correctly.
+3. **SQL database.** A SQL Server star schema (hourly fact table, date dimension, metadata) with analytical views and T-SQL queries using window functions (`LAG`, `RANK`, rolling averages). **22 reconciliation checks** compare it with Python and the raw file.
+4. **Statistical analysis.**
+   - distributions and seasonality
+   - a paired weekday/weekend test (299 weeks)
+   - Spearman correlations and autocorrelation
+   - yearly KPIs
+5. **Forecasting.** Day-ahead hourly load forecasts under a strict rule: only data up to the day before yesterday may be used, which a leakage test enforces.
+   - **Models:** baselines, ridge regression and gradient boosting.
+   - **Benchmark:** the official ENTSO-E forecast.
+   - **Testing:** chronological train/validation/test years.
+6. **Anomaly detection.**
+   - **Methods:** a leave-one-year-out expected-load model with robust z-scores, plus IsolationForest on daily load shapes and data-quality rules.
+   - **Context:** each event is tagged with calendar context (holidays, clock changes).
+   - **Sensitivity:** measured by injecting synthetic anomalies.
+7. **AI Energy Analyst.** Claude answers plain-English questions by calling **9 fixed, read-only data tools**. It never writes SQL, every number comes from a lookup, and each answer lists the data it used.
+8. **Web dashboard.** A React + TypeScript site with six pages, interactive charts, table views, light and dark themes, and a mobile layout.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[OPSD / ENTSO-E<br/>hourly CSV] --> B[Ingest + checksum]
+    B --> C[Clean + flag]
+    C --> D[(SQL Server<br/>star schema + views)]
+    C --> E[Analysis &<br/>forecasting &<br/>anomaly detection]
+    E --> D
+    E --> F[Verified JSON<br/>snapshot]
+    F --> G[React website]
+    F --> H[FastAPI]
+    H --> I[Claude AI analyst<br/>9 read-only tools]
+    I --> G
 ```
-src/ingestion      download + checksum          src/preprocessing  cleaning
-src/database       SQL load + validation        src/forecasting    features, back-test, leakage check
-src/anomaly        anomaly detection            src/app_data       snapshot + website JSON export
-src/analyst        AI analyst + read-only tools api/               FastAPI service
-sql/               schema, views, analytical queries
-notebooks/         01 profiling, 02 cleaning, 03 EDA, 04 forecasting, 05 anomalies
-web/               React website (main UI)      app/               Streamlit internal tool
-tests/             data, API, analyst and dashboard tests
-docs/              dataset, cleaning, database, EDA, forecasting, anomaly and dashboard docs
+
+## Validation
+
+| Check | Result |
+|---|---|
+| Raw data integrity | SHA-256 matches the published checksum |
+| Database vs Python and raw CSV | 22 / 22 reconciliation checks pass |
+| Forecast leakage test | Features are unchanged when future data is hidden (6 / 6 days, incl. clock changes) |
+| Website data vs source | 14 / 14 checks (KPIs, 2019 MAPE recomputed from hourly values) |
+| Automated tests | AI analyst 19 · API 15 · dashboard 12 |
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Data & statistics | Python 3.12, pandas, NumPy, SciPy, statsmodels, Jupyter |
+| Database | SQL Server, T-SQL views and window functions, pyodbc |
+| Machine learning | scikit-learn (gradient boosting, ridge, IsolationForest) |
+| AI | Claude API (tool use with strict schemas) |
+| Backend | FastAPI, Uvicorn, Pydantic |
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS, Recharts |
+
+## Project structure
+
+```
+src/ingestion       download + checksum            src/preprocessing  cleaning
+src/database        SQL load + validation          src/forecasting    features, back-test, leakage check
+src/anomaly         anomaly detection              src/analyst        AI analyst + read-only tools
+src/app_data        data snapshot + website JSON   api/               FastAPI service
+sql/                schema, views, analytical queries
+notebooks/          01 profiling · 02 cleaning · 03 EDA · 04 forecasting · 05 anomalies
+web/                React website                  app/               Streamlit analysis app
+tests/              data, API, analyst and dashboard tests
+docs/               methodology for every step
 ```
 
-## Local setup
-```
+## Run it locally
+
+```bash
+# Python environment
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
+
+# Website
+cd web
+npm install
+npm run dev                          # http://localhost:5173
+
+# API + AI analyst (optional; needs ANTHROPIC_API_KEY in .env)
+uvicorn api.main:app --port 8100
 ```
 
-## Rebuild everything
-```
+<details>
+<summary>Rebuild the full pipeline from raw data</summary>
+
+```bash
 python src/ingestion/download_opsd.py
 python src/preprocessing/clean_opsd.py
 python src/database/load_gridsage.py
@@ -49,32 +144,16 @@ python src/app_data/build_snapshot.py
 python src/app_data/export_web_json.py
 python tests/test_web_data.py
 ```
+</details>
 
-## Website (React)
-```
-cd web
-npm install
-npm run dev                           # http://localhost:5173
-npm run build                         # strict type-check + production build
-```
-
-## Streamlit internal tool
-```
-streamlit run app/streamlit_app.py --server.port 8601
-python tests/test_app_pages.py        # headless smoke test of every page
-```
-
-## API and AI analyst
-```
-uvicorn api.main:app --port 8100      # docs at http://127.0.0.1:8100/docs
-python tests/test_api.py              # endpoint tests
-python tests/test_analyst.py          # AI loop with a fake client + SQL cross-checks (no paid calls)
-python tests/eval_analyst_live.py     # LIVE model check - costs money, needs ANTHROPIC_API_KEY
-```
-Put `ANTHROPIC_API_KEY` in `.env` (see `.env.example`) or in the environment. Without it, everything except the AI answers still works.
-Neither the website nor the Streamlit tool needs the database at runtime. They read committed files (`web/public/data`, `data/app`). Deployment guide: `docs/deployment.md`.
+## Documentation
+[Dataset](docs/dataset_documentation.md) · [Cleaning](docs/cleaning_methodology.md) · [Database](docs/database_design.md) · [EDA findings](docs/eda_findings.md) · [Forecasting](docs/forecasting_methodology.md) · [Anomalies](docs/anomaly_methodology.md) · [AI analyst](docs/ai_analyst.md) · [Website](docs/web_app.md) · [Deployment](docs/deployment.md)
 
 ## Limitations
 - Historical data (2015 – Sep 2020) for Germany as a whole; not live.
+- "Wind + solar vs demand" is not the full renewable share (hydro and biomass are excluded).
 - No weather data; regional and school holidays are not modelled.
-- The AI analyst is tested with a scripted model client; live-model evaluation is pending.
+- Day-ahead prices exist only from 30 Sep 2018.
+
+## Data source and credits
+Original source: **ENTSO-E Transparency Platform**. Data package: Open Power System Data. 2020. *Data Package Time series.* Version 2020-10-06. https://doi.org/10.25832/time_series/2020-10-06. This is an independent, non-commercial portfolio project, not affiliated with or endorsed by ENTSO-E or OPSD.
