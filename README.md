@@ -25,9 +25,9 @@ All figures are observed historical data. Relationships shown are associations, 
 
 ## Screenshots
 
-**Welcome page**
+**Sign-in page**
 
-![Welcome page](docs/images/welcome.png)
+![Sign-in page](docs/images/signin.png)
 
 | Demand patterns | Forecasting |
 |---|---|
@@ -60,7 +60,7 @@ All figures are observed historical data. Relationships shown are associations, 
    - **Context:** each event is tagged with calendar context (holidays, clock changes).
    - **Sensitivity:** measured by injecting synthetic anomalies.
 7. **AI Energy Analyst.** Claude answers plain-English questions by calling **9 fixed, read-only data tools**. It never writes SQL, every number comes from a lookup, and each answer lists the data it used.
-8. **Web dashboard.** A React + TypeScript site with a welcome page and six sections (Overview, Demand patterns, Forecasting, Anomalies, AI Analyst, About), interactive charts, table views, light and dark themes, and a mobile layout.
+8. **Web dashboard.** A React + TypeScript site with Supabase sign-in (demo account) and six sections (Overview, Demand patterns, Forecasting, Anomalies, AI Analyst, About), interactive charts, table views, light and dark themes, and a mobile layout.
 
 ## Architecture
 
@@ -98,6 +98,7 @@ flowchart LR
 | AI | Claude API (tool use with strict schemas) |
 | Backend | FastAPI, Uvicorn, Pydantic |
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS, Recharts |
+| Authentication | Supabase Auth (email + password, demo account) |
 
 ## Project structure
 

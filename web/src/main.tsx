@@ -8,8 +8,9 @@ import "./index.css";
 import Layout from "./components/Layout";
 import { Loading } from "./components/ui";
 import { ThemeProvider } from "./lib/theme";
+import { AuthProvider, RequireAuth } from "./lib/auth";
 
-const Welcome = lazy(() => import("./pages/Welcome"));
+const SignIn = lazy(() => import("./pages/SignIn"));
 const Overview = lazy(() => import("./pages/Overview"));
 const Patterns = lazy(() => import("./pages/Patterns"));
 const Forecasting = lazy(() => import("./pages/Forecasting"));
@@ -21,13 +22,14 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ThemeProvider>
+      <AuthProvider>
       <BrowserRouter>
         <Suspense fallback={<Loading />}>
           <Routes>
-            {/* Welcome screen: full page, no sidebar */}
-            <Route path="/" element={<Welcome />} />
-            {/* Dashboard pages share the sidebar layout */}
-            <Route element={<Layout />}>
+            {/* Sign-in screen: full page, no sidebar */}
+            <Route path="/" element={<SignIn />} />
+            {/* Dashboard pages share the sidebar layout and require sign-in */}
+            <Route element={<RequireAuth><Layout /></RequireAuth>}>
               <Route path="/overview" element={<Overview />} />
               <Route path="/patterns" element={<Patterns />} />
               <Route path="/forecasting" element={<Forecasting />} />
@@ -40,6 +42,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           </Routes>
         </Suspense>
       </BrowserRouter>
+      </AuthProvider>
     </ThemeProvider>
   </React.StrictMode>,
 );

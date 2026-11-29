@@ -6,6 +6,32 @@
 ## Before you deploy
 - **Data terms:** the site re-uses ENTSO-E Transparency Platform data under its terms (June 2015 version reviewed; see `docs/dataset_documentation.md`). Every page credits ENTSO-E and OPSD and says the project is not endorsed by either. Keep those credits.
 
+## 0. Sign-in with Supabase (about 5 minutes)
+The website opens on a sign-in page. Accounts are handled by Supabase Auth on the free tier, with a demo account only and no self sign-up.
+
+1. Create a free account at https://supabase.com and click **New project** (any name, e.g. `gridsage`; choose a region near you).
+2. Open **Authentication → Sign In / Providers → Email**:
+   - Keep **Email** enabled.
+   - Turn **off** "Allow new users to sign up".
+3. Open **Authentication → Users → Add user → Create new user**:
+   - Email: e.g. `demo@gridsage.app`
+   - Password: a simple demo password
+   - Tick **Auto Confirm User**
+4. Open **Project Settings → API** and copy the **Project URL** and the **anon public** key.
+5. For local use, copy `web/.env.example` to `web/.env` and fill in:
+   ```
+   VITE_SUPABASE_URL=<Project URL>
+   VITE_SUPABASE_ANON_KEY=<anon public key>
+   VITE_DEMO_EMAIL=<demo email>
+   VITE_DEMO_PASSWORD=<demo password>
+   ```
+   `web/.env` is git-ignored. For the live site, add the same four values as environment variables in the hosting provider (step A.3).
+
+Notes:
+- The anon key is public by design.
+- The demo password is visible to visitors (that is what the demo button is for), so give the demo account no special rights.
+- Sign-in protects the pages. The pre-computed data files remain publicly downloadable, which is fine for this public dataset.
+
 ## A. Website on Netlify (recommended, about 5 minutes)
 1. Go to https://app.netlify.com and choose **Sign up / Log in with GitHub**.
 2. Choose **Add new site**, then **Import an existing project**, then **GitHub**. Allow access to the private repo `GridSageAI`.
@@ -13,7 +39,10 @@
    - Base directory: `web`
    - Build command: `npm run build`
    - Publish directory: `web/dist`
-   - Environment variable: `NODE_VERSION = 20`
+   - Environment variables:
+     - `NODE_VERSION = 20`
+     - `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_DEMO_EMAIL`, `VITE_DEMO_PASSWORD` (from step 0)
+   - In Supabase, under **Authentication → URL Configuration**, set the Site URL to your Netlify address.
 4. Click **Deploy**. Page links like `/forecasting` work because of `web/public/_redirects`.
 5. Optional: under **Site configuration**, then **Change site name**, pick for example `gridsage-ai`.
 

@@ -1,9 +1,10 @@
 import { Suspense, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Activity, BarChart3, Bot, Info, LayoutDashboard, LogOut, Menu, Moon, Sparkles, Sun, TriangleAlert, X, Zap } from "lucide-react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Activity, BarChart3, Bot, Info, LayoutDashboard, LogIn, LogOut, Menu, Moon, Sparkles, Sun, TriangleAlert, X, Zap } from "lucide-react";
 import clsx from "clsx";
 import { useTheme } from "../lib/theme";
 import { Loading } from "./ui";
+import { authConfigured, DEMO_EMAIL, useAuth } from "../lib/auth";
 
 const NAV = [
   { to: "/overview", label: "Overview", icon: LayoutDashboard },
@@ -54,16 +55,49 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
       </Link>
       <nav className="flex flex-col gap-1" aria-label="Main"><NavItems items={NAV} onNavigate={onNavigate} /></nav>
       <nav className="flex flex-col gap-1 border-t border-white/15 pt-4" aria-label="About"><NavItems items={NAV2} onNavigate={onNavigate} /></nav>
-      <Link to="/" onClick={onNavigate}
-        className="mt-auto flex items-center justify-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10">
-        <LogOut size={16} /> Back to welcome
-      </Link>
+      <SignOutButton onNavigate={onNavigate} />
       <p className="text-[11px] leading-relaxed text-white/70">
         Data: ENTSO-E Transparency Platform via{" "}
         <a className="underline underline-offset-2 hover:text-white" href="https://doi.org/10.25832/time_series/2020-10-06" target="_blank" rel="noreferrer">Open Power System Data</a>.
         Not endorsed by ENTSO-E or OPSD.
       </p>
     </>
+  );
+}
+
+function SignOutButton({ onNavigate }: { onNavigate?: () => void }) {
+  const { session, signOut } = useAuth();
+  const navigate = useNavigate();
+  const cls = "mt-auto flex items-center justify-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10";
+  if (!authConfigured || !session) {
+    return <Link to="/" onClick={onNavigate} className={cls}><LogIn size={16} /> Sign in</Link>;
+  }
+  return (
+    <button className={cls} onClick={async () => { onNavigate?.(); await signOut(); navigate("/", { replace: true }); }}>
+      <LogOut size={16} /> Sign out
+    </button>
+  );
+}
+
+function UserChip() {
+  const { session } = useAuth();
+  const email = session?.user.email;
+  if (!email) {
+    return (
+      <span className="hidden items-center gap-2 rounded-full bg-brand py-1.5 pl-1.5 pr-4 text-white sm:flex">
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-white/20 text-[11px] font-bold">DE</span>
+        <span className="leading-tight"><span className="block text-[13px] font-medium">Germany · national grid</span>
+          <span className="block text-[11px] opacity-80">Historical data 2015 – Sep 2020</span></span>
+      </span>
+    );
+  }
+  const isDemo = !!DEMO_EMAIL && email.toLowerCase() === DEMO_EMAIL.toLowerCase();
+  return (
+    <span className="hidden items-center gap-2 rounded-full bg-brand py-1.5 pl-1.5 pr-4 text-white sm:flex" title={email}>
+      <span className="grid h-7 w-7 place-items-center rounded-full bg-white/20 text-[11px] font-bold">{email.slice(0, 2).toUpperCase()}</span>
+      <span className="leading-tight"><span className="block max-w-[200px] truncate text-[13px] font-medium">{email}</span>
+        <span className="block text-[11px] opacity-80">{isDemo ? "Demo account" : "Signed in"}</span></span>
+    </span>
   );
 }
 
@@ -104,11 +138,7 @@ export default function Layout() {
           <span className="text-[17px] font-medium lg:hidden">GridSage AI</span>
           <div className="ml-auto flex items-center gap-2">
             <ThemeIconButton />
-            <span className="hidden items-center gap-2 rounded-full bg-brand py-1.5 pl-1.5 pr-4 text-white sm:flex">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-white/20 text-[11px] font-bold">DE</span>
-              <span className="leading-tight"><span className="block text-[13px] font-medium">Germany · national grid</span>
-                <span className="block text-[11px] opacity-80">Historical data 2015 – Sep 2020</span></span>
-            </span>
+            <UserChip />
           </div>
         </header>
         <main key={pathname} className="mx-auto w-full max-w-[1280px] px-4 pb-10 pt-2 sm:px-6 lg:px-10">
