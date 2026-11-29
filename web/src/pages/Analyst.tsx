@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, Bot, Database, Loader2, Lock, ShieldCheck, Sparkles, User } from "lucide-react";
+import { ArrowUp, Bot, Database, Eye, Loader2, ShieldCheck, Sparkles, User } from "lucide-react";
 import clsx from "clsx";
 import { PageHeader } from "../components/ui";
 import { API_URL } from "../lib/data";
@@ -11,17 +11,11 @@ const EXAMPLES = [
   "How accurate was the GridSage forecast in 2019 compared with ENTSO-E?",
   "What anomalies were found in September 2015?",
 ];
-const TOOLS: [string, string][] = [
-  ["Day summary", "load, wind, solar, price, actual vs expected and anomalies for one day"],
-  ["Period statistics", "averages, peaks, consumption, wind + solar share and prices for a date range"],
-  ["Period comparison", "period A vs period B, e.g. a month against the same month a year earlier"],
-  ["Hourly profile", "average load by hour of day, weekday vs weekend"],
-  ["Yearly KPIs", "consumption, peak, load factor, wind + solar share, negative-price hours"],
-  ["Forecast accuracy", "back-test error by model, overall or by month"],
-  ["Anomaly events", "detected events with calendar context"],
-  ["Top days", "highest / lowest days by a metric"],
-  ["Dataset facts", "source, coverage, units, licence and limitations"],
-];
+const TOOL_LABELS: Record<string, string> = {
+  day_summary: "Day summary", period_summary: "Period statistics", compare_periods: "Period comparison",
+  hourly_profile: "Hourly profile", yearly_kpis: "Yearly figures", forecast_accuracy: "Forecast accuracy",
+  list_anomalies: "Unusual events", top_days: "Top days", dataset_info: "Dataset facts",
+};
 
 interface ToolCall { name: string; arguments: Record<string, unknown>; error: string | null }
 interface Msg { role: "user" | "assistant"; content: string; tools?: ToolCall[]; failed?: boolean }
@@ -65,12 +59,17 @@ export default function Analyst() {
   return (
     <>
       <PageHeader title="Ask the data in plain English">
-        Claude answers questions about this dataset by calling nine fixed, read-only lookups — it never writes SQL,
-        never invents numbers, and every answer shows the data it used.
+        Ask a question about Germany's electricity demand and get an answer based only on this project's data.
       </PageHeader>
 
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-        <section className="card flex min-h-[560px] flex-col xl:col-span-2">
+      <div className="max-w-4xl">
+        <ul className="mb-4 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-ink2">
+          <li className="flex items-center gap-1.5"><Database size={15} className="text-brand" />Answers only from this data</li>
+          <li className="flex items-center gap-1.5"><Eye size={15} className="text-brand" />Shows the data behind each answer</li>
+          <li className="flex items-center gap-1.5"><ShieldCheck size={15} className="text-brand" />Read-only — nothing can be changed</li>
+        </ul>
+
+        <section className="card flex min-h-[560px] flex-col">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <div className="flex items-center gap-2 text-sm font-medium"><Bot size={17} className="text-brand" />GridSage Energy Analyst</div>
             <StatusBadge status={status} />
@@ -106,23 +105,6 @@ export default function Analyst() {
             <p className="mt-2 px-1 text-[11px] text-muted">Answers can contain mistakes — check the data used.</p>
           </form>
         </section>
-
-        <aside className="flex flex-col gap-5">
-          <section className="card p-5">
-            <h2 className="mb-3 text-[19px] font-normal tracking-tight">How it stays grounded</h2>
-            <ul className="space-y-3 text-[13px] leading-relaxed text-ink2">
-              <li className="flex gap-2.5"><Lock size={16} className="mt-0.5 shrink-0 text-brand" />Only nine fixed, read-only lookups — no model-generated SQL or code; arguments are schema-validated.</li>
-              <li className="flex gap-2.5"><Database size={16} className="mt-0.5 shrink-0 text-brand" />Every number must come from a lookup; questions outside 2015 – Sep 2020 Germany are declined.</li>
-              <li className="flex gap-2.5"><ShieldCheck size={16} className="mt-0.5 shrink-0 text-brand" />Capped at 8 lookup rounds per question, with rate and daily limits; associations are never presented as causes.</li>
-            </ul>
-          </section>
-          <section className="card p-5">
-            <h2 className="mb-3 text-[19px] font-normal tracking-tight">The nine data tools</h2>
-            <dl className="space-y-2.5 text-[13px]">
-              {TOOLS.map(([n, d]) => <div key={n}><dt className="font-medium">{n}</dt><dd className="text-ink2">{d}</dd></div>)}
-            </dl>
-          </section>
-        </aside>
       </div>
     </>
   );
@@ -131,10 +113,10 @@ export default function Analyst() {
 function notice(s: Status) {
   switch (s) {
     case "ready": return "Try one of these, or type your own question.";
-    case "checking": return "Connecting to the GridSage API…";
+    case "checking": return "Connecting…";
     case "no-key": return "The AI analyst is not configured yet.";
     case "offline": return "The AI analyst is offline right now.";
-    default: return "The AI analyst is not connected on this site.";
+    default: return "Here are examples of what you can ask.";
   }
 }
 
@@ -161,10 +143,15 @@ function Bubble({ m }: { m: Msg }) {
           <details className="mt-2 text-xs text-ink2">
             <summary className="cursor-pointer select-none text-muted">Data used ({m.tools.length} lookup{m.tools.length > 1 ? "s" : ""})</summary>
             <ul className="mt-1.5 space-y-1">
-              {m.tools.map((t, i) => (
-                <li key={i} className="tnum"><b>{t.name}</b>({Object.entries(t.arguments).filter(([, v]) => v !== null).map(([k, v]) => `${k}=${v}`).join(", ")})
-                  {t.error && <span className="text-[color:var(--c2)]"> — {t.error}</span>}</li>
-              ))}
+              {m.tools.map((t, i) => {
+                const args = Object.values(t.arguments).filter((v) => v !== null && v !== false && v !== true);
+                return (
+                  <li key={i} className="tnum">
+                    <b className="font-medium">{TOOL_LABELS[t.name] ?? t.name}</b>{args.length > 0 && <> · {args.join(" – ")}</>}
+                    {t.error && <span className="text-[color:var(--c2)]"> — not available</span>}
+                  </li>
+                );
+              })}
             </ul>
           </details>
         )}
