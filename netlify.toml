@@ -1,0 +1,16 @@
+# Netlify build settings for the GridSage website (React app in web/).
+# Supabase values (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_DEMO_EMAIL, VITE_DEMO_PASSWORD)
+# are set as environment variables in the Netlify UI, not here.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Single-page app: serve index.html for every route (/overview, /forecasting, ...)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
