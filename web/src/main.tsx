@@ -9,6 +9,7 @@ import Layout from "./components/Layout";
 import { Loading } from "./components/ui";
 import { ThemeProvider } from "./lib/theme";
 
+const Welcome = lazy(() => import("./pages/Welcome"));
 const Overview = lazy(() => import("./pages/Overview"));
 const Patterns = lazy(() => import("./pages/Patterns"));
 const Forecasting = lazy(() => import("./pages/Forecasting"));
@@ -21,10 +22,13 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ThemeProvider>
       <BrowserRouter>
-        <Layout>
-          <Suspense fallback={<Loading />}>
-            <Routes>
-              <Route path="/" element={<Overview />} />
+        <Suspense fallback={<Loading />}>
+          <Routes>
+            {/* Welcome screen: full page, no sidebar */}
+            <Route path="/" element={<Welcome />} />
+            {/* Dashboard pages share the sidebar layout */}
+            <Route element={<Layout />}>
+              <Route path="/overview" element={<Overview />} />
               <Route path="/patterns" element={<Patterns />} />
               <Route path="/forecasting" element={<Forecasting />} />
               <Route path="/anomalies" element={<Anomalies />} />
@@ -32,9 +36,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
               <Route path="/about" element={<About />} />
               <Route path="/methodology" element={<Navigate to="/about" replace />} />
               <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
-        </Layout>
+            </Route>
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </ThemeProvider>
   </React.StrictMode>,

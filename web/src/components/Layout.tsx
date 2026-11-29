@@ -1,11 +1,12 @@
-import { useState, type ReactNode } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { Activity, BarChart3, Bot, Info, LayoutDashboard, Menu, Moon, Sparkles, Sun, TriangleAlert, X, Zap } from "lucide-react";
+import { Suspense, useState } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { Activity, BarChart3, Bot, Info, LayoutDashboard, LogOut, Menu, Moon, Sparkles, Sun, TriangleAlert, X, Zap } from "lucide-react";
 import clsx from "clsx";
 import { useTheme } from "../lib/theme";
+import { Loading } from "./ui";
 
 const NAV = [
-  { to: "/", label: "Overview", icon: LayoutDashboard },
+  { to: "/overview", label: "Overview", icon: LayoutDashboard },
   { to: "/patterns", label: "Demand patterns", icon: BarChart3 },
   { to: "/forecasting", label: "Forecasting", icon: Activity },
   { to: "/anomalies", label: "Anomalies", icon: TriangleAlert },
@@ -15,7 +16,7 @@ const NAV2 = [{ to: "/about", label: "About", icon: Info }];
 
 function Brand() {
   return (
-    <Link to="/" className="flex items-center gap-2.5">
+    <Link to="/overview" className="flex items-center gap-2.5">
       <div className="relative grid h-9 w-9 place-items-center rounded-xl bg-white/20 text-white">
         <Zap size={19} strokeWidth={2.6} />
         <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#fc9272] ring-2 ring-sidebar" />
@@ -29,7 +30,7 @@ function NavItems({ items, onNavigate }: { items: typeof NAV; onNavigate?: () =>
   return (
     <>
       {items.map(({ to, label, icon: Icon }) => (
-        <NavLink key={to} to={to} end={to === "/"} onClick={onNavigate}
+        <NavLink key={to} to={to} onClick={onNavigate}
           className={({ isActive }) => clsx(
             "flex items-center gap-3 rounded-xl px-4 py-2.5 text-[14px] font-medium text-white transition-colors",
             isActive ? "bg-sidebaractive" : "hover:bg-white/10")}>
@@ -53,7 +54,11 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
       </Link>
       <nav className="flex flex-col gap-1" aria-label="Main"><NavItems items={NAV} onNavigate={onNavigate} /></nav>
       <nav className="flex flex-col gap-1 border-t border-white/15 pt-4" aria-label="About"><NavItems items={NAV2} onNavigate={onNavigate} /></nav>
-      <p className="mt-auto text-[11px] leading-relaxed text-white/70">
+      <Link to="/" onClick={onNavigate}
+        className="mt-auto flex items-center justify-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10">
+        <LogOut size={16} /> Back to welcome
+      </Link>
+      <p className="text-[11px] leading-relaxed text-white/70">
         Data: ENTSO-E Transparency Platform via{" "}
         <a className="underline underline-offset-2 hover:text-white" href="https://doi.org/10.25832/time_series/2020-10-06" target="_blank" rel="noreferrer">Open Power System Data</a>.
         Not endorsed by ENTSO-E or OPSD.
@@ -62,7 +67,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function ThemeIconButton() {
+export function ThemeIconButton() {
   const { theme, toggle } = useTheme();
   return (
     <button onClick={toggle} className="grid h-10 w-10 place-items-center rounded-full text-ink2 transition-colors hover:bg-sunken"
@@ -72,7 +77,7 @@ function ThemeIconButton() {
   );
 }
 
-export default function Layout({ children }: { children: ReactNode }) {
+export default function Layout() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   return (
@@ -107,7 +112,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
         </header>
         <main key={pathname} className="mx-auto w-full max-w-[1280px] px-4 pb-10 pt-2 sm:px-6 lg:px-10">
-          {children}
+          <Suspense fallback={<Loading />}><Outlet /></Suspense>
         </main>
       </div>
     </div>

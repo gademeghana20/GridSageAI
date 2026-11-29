@@ -58,7 +58,8 @@ data pipeline (Python) ──> data/app/*.parquet ──> src/app_data/export_we
 ## Pages
 | URL | Content |
 |---|---|
-| `/` | KPI cards, daily demand trend with a year filter, wind + solar share, weekend effect, key findings |
+| `/` | Welcome page (split screen, no sidebar): "Explore the dashboard" button and shortcuts to Forecasts, Anomalies and the AI Analyst |
+| `/overview` | KPI cards, daily demand trend with a year filter, wind + solar share, weekend effect, key findings |
 | `/patterns` | Year-range filter, typical day, weekday averages, hour × month heatmap, price vs load and residual load |
 | `/forecasting` | 2019 / 2020 test periods, error by model, error by month, actual vs forecast for any week (up to 3 models) |
 | `/anomalies` | Filters, events per quarter, selectable event list with a detail chart, detector sensitivity |

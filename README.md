@@ -25,6 +25,10 @@ All figures are observed historical data. Relationships shown are associations, 
 
 ## Screenshots
 
+**Welcome page**
+
+![Welcome page](docs/images/welcome.png)
+
 | Demand patterns | Forecasting |
 |---|---|
 | ![Demand patterns](docs/images/patterns.png) | ![Forecasting](docs/images/forecasting.png) |
@@ -56,7 +60,7 @@ All figures are observed historical data. Relationships shown are associations, 
    - **Context:** each event is tagged with calendar context (holidays, clock changes).
    - **Sensitivity:** measured by injecting synthetic anomalies.
 7. **AI Energy Analyst.** Claude answers plain-English questions by calling **9 fixed, read-only data tools**. It never writes SQL, every number comes from a lookup, and each answer lists the data it used.
-8. **Web dashboard.** A React + TypeScript site with six pages (Overview, Demand patterns, Forecasting, Anomalies, AI Analyst, About), interactive charts, table views, light and dark themes, and a mobile layout.
+8. **Web dashboard.** A React + TypeScript site with a welcome page and six sections (Overview, Demand patterns, Forecasting, Anomalies, AI Analyst, About), interactive charts, table views, light and dark themes, and a mobile layout.
 
 ## Architecture
 
