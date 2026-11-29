@@ -63,7 +63,7 @@ data pipeline (Python) ──> data/app/*.parquet ──> src/app_data/export_we
 | `/forecasting` | 2019 / 2020 test periods, error by model, error by month, actual vs forecast for any week (up to 3 models) |
 | `/anomalies` | Filters, events per quarter, selectable event list with a detail chart, detector sensitivity |
 | `/analyst` | AI chat (when connected) and how the analyst stays grounded |
-| `/methodology` | Pipeline, validation checklist, SQL samples, tech stack, sources, limitations |
+| `/about` | How the numbers are made, how results were checked, limitations, data source and credits (`/methodology` redirects here) |
 
 ## Develop and build
 ```

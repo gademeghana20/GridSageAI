@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Activity, BarChart3, BookOpen, Bot, LayoutDashboard, Menu, Moon, Sparkles, Sun, TriangleAlert, X, Zap } from "lucide-react";
+import { Activity, BarChart3, Bot, Info, LayoutDashboard, Menu, Moon, Sparkles, Sun, TriangleAlert, X, Zap } from "lucide-react";
 import clsx from "clsx";
 import { useTheme } from "../lib/theme";
 
@@ -11,7 +11,7 @@ const NAV = [
   { to: "/anomalies", label: "Anomalies", icon: TriangleAlert },
   { to: "/analyst", label: "AI Analyst", icon: Bot },
 ];
-const NAV2 = [{ to: "/methodology", label: "Methodology", icon: BookOpen }];
+const NAV2 = [{ to: "/about", label: "About", icon: Info }];
 
 function Brand() {
   return (
