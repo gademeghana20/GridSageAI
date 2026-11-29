@@ -18,6 +18,7 @@ It presents everything in an interactive website, with an AI analyst that answer
 ![Claude API](https://img.shields.io/badge/Claude-API-D97757)
 ![Supabase Auth](https://img.shields.io/badge/Supabase-Auth-3ECF8E)
 ![Netlify](https://img.shields.io/badge/Netlify-live-00C7B7)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 ### Live demo: **<https://gridsageai-w7x9.netlify.app>**
 
@@ -693,6 +694,6 @@ Invalid input returns **422** with a readable message. `/ask` returns **503** wi
 - The data is re-used under the ENTSO-E Transparency Platform terms (June 2015 version reviewed), with source attribution and no endorsement implied. See [docs/dataset_documentation.md](docs/dataset_documentation.md).
 - This is an independent, non-commercial portfolio project, **not affiliated with or endorsed by ENTSO-E, its members or OPSD**.
 
-**Code licence:** none chosen yet, so all rights are reserved by the author.
+**Code licence:** [MIT](LICENSE). Free to use, copy and change, as long as the licence notice stays. The MIT licence covers the code in this repository; the energy data remains subject to the ENTSO-E and OPSD terms above.
 
 *The screenshots in this file are taken from the live website, signed in with the demo account.*
