@@ -64,6 +64,8 @@ export default function SignIn() {
 
   async function run(kind: "form" | "demo", e?: FormEvent) {
     e?.preventDefault();
+    // Without Supabase there is no account to sign in to: the demo button simply opens the dashboard.
+    if (kind === "demo" && !authConfigured) { navigate(from, { replace: true }); return; }
     setBusy(kind);
     setError(null);
     const err = kind === "demo" ? await signInDemo() : await signIn(email, password);
@@ -111,7 +113,7 @@ export default function SignIn() {
           {(demoAvailable || !authConfigured) && (
             <div className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-5">
               <span className="text-[14px] text-ink2">Just looking around?</span>
-              <button onClick={() => run("demo")} disabled={!demoAvailable || busy !== null}
+              <button onClick={() => run("demo")} disabled={(authConfigured && !demoAvailable) || busy !== null}
                 className="btn shrink-0 font-mono text-[12px] uppercase tracking-wider disabled:opacity-50">
                 {busy === "demo" && <Loader2 size={14} className="animate-spin" />}Use demo account
               </button>
