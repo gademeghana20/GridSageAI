@@ -10,6 +10,7 @@ Electricity demand rises and falls every hour. GridSage takes the public grid da
 
 It presents everything in an interactive website, with an AI analyst that answers plain-English questions from the same numbers.
 
+[![CI](https://github.com/gademeghana20/GridSageAI/actions/workflows/ci.yml/badge.svg)](https://github.com/gademeghana20/GridSageAI/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-CC2927)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E)
@@ -36,7 +37,7 @@ Open it and click **Use demo account** on the sign-in page. No sign-up needed.
 - **AI:** Claude API (`claude-opus-5-5`) with tool use and strict schemas, behind a FastAPI service
 - **Website:** React 18, TypeScript (strict), Vite, Tailwind CSS, Recharts, Supabase Auth
 - **Hosting:** Netlify (website), Supabase (sign-in), GitHub (code)
-- **Quality:** 22 database reconciliation checks, a forecast leakage test, a synthetic anomaly test, and automated tests for the data, API, AI analyst and dashboards
+- **Quality:** 22 database reconciliation checks, a forecast leakage test, a synthetic anomaly test, and automated tests for the data, API, AI analyst and dashboards, browser and accessibility tests, and GitHub Actions CI
 
 ---
 
@@ -508,7 +509,22 @@ flowchart TB
 | **Website data** (`test_web_data.py`) | JSON vs verified outputs; 2019 MAPE recomputed from hourly values | ✅ **14 / 14** |
 | **Streamlit pages** (`test_app_pages.py`) | Every page and key filters, headless | ✅ **12 / 12** |
 | **Website build** | Strict TypeScript type-check and production build | ✅ |
+| **Browser tests** (Playwright, `web/e2e/`) | Sign-in page, demo account, every page and its charts, headline numbers, table view, filters, week picker, anomaly events, theme toggle, 404, phone layout | ✅ **20 / 20** |
+| **Accessibility** (axe-core) | WCAG 2.1 A and AA on every page, in dark and light mode | ✅ 0 violations |
+| **Dependency scans** | `pip-audit` (Python) and `npm audit` (website, high severity and above) | ✅ |
 | **Live site** | Demo sign-in, real sign-in, wrong password, sign-out, protected pages, every page loads with zero browser errors | ✅ |
+
+### Continuous integration
+
+Every push and pull request runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on GitHub Actions, in three parallel jobs:
+
+| Job | Steps |
+|---|---|
+| **Python** | Install `requirements.txt` → data, API, AI analyst and Streamlit tests → `pip-audit` |
+| **Website** | `npm ci` → `npm audit` → strict type-check and production build |
+| **Browser tests** | Build and serve the site → Playwright on desktop and phone Chromium → axe accessibility scans. The test report is uploaded if anything fails. |
+
+The browser tests build the site with sign-in switched off, so CI never touches the real Supabase project and needs no secrets. The SQL cross-check in `test_analyst.py` is skipped on CI, where there is no SQL Server; it runs locally.
 
 ---
 
@@ -570,6 +586,10 @@ python tests/test_api.py
 python tests/test_analyst.py
 python tests/test_app_pages.py
 python tests/eval_analyst_live.py    # LIVE model check: costs money, needs ANTHROPIC_API_KEY
+
+cd web
+npx playwright install chromium     # once; or use installed Edge: $env:E2E_BROWSER="msedge"
+npx playwright test                 # browser + accessibility tests
 ```
 
 ### Streamlit tool (optional)
@@ -635,11 +655,12 @@ GridSageAI/
 ├─ sql/                  Schema, views, 9 analytical queries
 ├─ notebooks/            01 profiling · 02 cleaning · 03 EDA · 04 forecasting · 05 anomalies
 ├─ api/                  FastAPI service
-├─ web/                  React website (pages, components, data loaders, auth)
+├─ web/                  React website (pages, components, data loaders, auth; e2e/ browser tests)
 ├─ app/                  Streamlit analysis tool
 ├─ tests/                Data, API, analyst and dashboard tests
 ├─ data/app/             Verified Parquet snapshot (raw and processed data are not committed)
 ├─ docs/                 Methodology for every step, screenshots, deployment guide
+├─ .github/workflows/    CI: tests, dependency scans, build, browser tests
 └─ netlify.toml          Website build settings
 ```
 

@@ -33,12 +33,12 @@ function Sparkline({ values, color }: { values: number[]; color: string }) {
   const data = values.map((v, i) => ({ i, v }));
   return (
     <div className="h-9 w-24">
-      <ResponsiveContainer width="100%" height="100%">
+      <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 4, right: 2, bottom: 4, left: 2 }}>
           <YAxis hide domain={["dataMin", "dataMax"]} />
           <Line dataKey="v" stroke={color} strokeWidth={1.8} dot={false} isAnimationActive={false} />
         </LineChart>
-      </ResponsiveContainer>
+      </ResponsiveContainer></div>
     </div>
   );
 }
@@ -112,7 +112,7 @@ export function Segmented<T extends string | number>({ value, options, onChange,
         return (
           <button key={String(o.value)} role="radio" aria-checked={on} onClick={() => onChange(o.value)}
             className={clsx("shrink-0 rounded-sm px-3 py-1 font-mono text-[12px] transition-colors",
-              on ? "bg-brand text-white" : "text-ink2 hover:text-ink")}
+              on ? "bg-brand text-onbrand" : "text-ink2 hover:text-ink")}
             style={on ? { boxShadow: "0 0 14px rgb(var(--glow) / 0.35)" } : undefined}>
             {o.label}
           </button>
@@ -127,7 +127,7 @@ export function DataTable({ columns, rows }: { columns: { key: string; label: st
     <table className="w-full border-collapse text-[13px]">
       <thead className="sticky top-0 bg-surface">
         <tr>{columns.map((c) => (
-          <th key={c.key} className={clsx("border-b border-brand/50 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-muted",
+          <th key={c.key} scope="col" className={clsx("border-b border-brand/50 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-muted",
             c.align === "right" ? "text-right" : "text-left")}>{c.label}</th>
         ))}</tr>
       </thead>
@@ -153,9 +153,9 @@ export function Donut({ items, centerLabel, format = (v) => fmt(v, 0), pctDigits
   return (
     <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center">
       <div className="relative h-[168px] w-[168px] shrink-0">
-        <ResponsiveContainer width="100%" height="100%">
+        <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={items} dataKey="value" nameKey="label" innerRadius={56} outerRadius={80} startAngle={90} endAngle={-270}
+            <Pie data={items} dataKey="value" nameKey="label" innerRadius={56} outerRadius={80} startAngle={90} endAngle={-270} rootTabIndex={-1}
               stroke="var(--tooltip-bg)" strokeWidth={2} isAnimationActive={false}>
               {items.map((i) => <Cell key={i.label} fill={i.color} />)}
             </Pie>
@@ -164,7 +164,7 @@ export function Donut({ items, centerLabel, format = (v) => fmt(v, 0), pctDigits
                 <b>{payload[0].name}</b>: {format(Number(payload[0].value))} ({fmt(Number(payload[0].value) / total * 100, pctDigits)}%)
               </div>) : null} />
           </PieChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer></div>
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
           <div><div className="tnum font-mono text-[26px] font-medium leading-none">{format(total)}</div><div className="panel-label mt-1.5">{centerLabel}</div></div>
         </div>

@@ -55,7 +55,7 @@ export default function Patterns() {
           table={<DataTable columns={[{ key: "h", label: "Hour" }, { key: "wd", label: "Weekday GW", align: "right" }, { key: "we", label: "Weekend GW", align: "right" }]}
             rows={agg.profile.map((p) => ({ h: `${p.hour}:00`, wd: fmt(p.weekday, 1), we: fmt(p.weekend, 1) }))} />}>
           <div className="mb-2"><LegendItems items={[{ label: "Weekday", color: c.c1 }, { label: "Weekend", color: c.c2, dashed: true }]} /></div>
-          <ResponsiveContainer width="100%" height={260}>
+          <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height={260}>
             <LineChart data={agg.profile} margin={{ top: 5, right: 8, left: -12, bottom: 0 }}>
               <CartesianGrid vertical={false} />
               <XAxis dataKey="hour" ticks={[0, 3, 6, 9, 12, 15, 18, 21]} tickFormatter={(h: number) => `${h}:00`} tickLine={false} />
@@ -64,7 +64,7 @@ export default function Patterns() {
               <Line dataKey="weekday" name="Weekday" stroke={c.c1} strokeWidth={2.2} dot={false} isAnimationActive={false} />
               <Line dataKey="weekend" name="Weekend" stroke={c.c2} strokeWidth={2.2} strokeDasharray="6 4" dot={false} isAnimationActive={false} />
             </LineChart>
-          </ResponsiveContainer>
+          </ResponsiveContainer></div>
         </ChartCard>
 
         <ChartCard title="Average load by weekday" subtitle="Mean of daily averages, GW (complete days)"
@@ -72,7 +72,7 @@ export default function Patterns() {
           table={<DataTable columns={[{ key: "d", label: "Day" }, { key: "v", label: "GW", align: "right" }]}
             rows={agg.weekday.map((w) => ({ d: w.day, v: fmt(w.gw, 1) }))} />}>
           <div className="mb-2"><LegendItems items={[{ label: "Weekday", color: c.c1 }, { label: "Weekend", color: c.c2 }]} /></div>
-          <ResponsiveContainer width="100%" height={260}>
+          <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height={260}>
             <BarChart data={agg.weekday} margin={{ top: 5, right: 8, left: -12, bottom: 0 }}>
               <CartesianGrid vertical={false} />
               <XAxis dataKey="day" tickLine={false} />
@@ -82,7 +82,7 @@ export default function Patterns() {
                 {agg.weekday.map((w) => <Cell key={w.day} fill={w.weekend ? c.c2 : c.c1} />)}
               </Bar>
             </BarChart>
-          </ResponsiveContainer>
+          </ResponsiveContainer></div>
         </ChartCard>
       </div>
 
@@ -166,7 +166,7 @@ function PriceScatter({ title, rho, xKey, xLabel, color, data }: {
   return (
     <div>
       <div className="mb-1 text-[13px] font-medium">{title} <span className="font-normal text-muted">· rank correlation {fmt(rho, 2)}</span></div>
-      <ResponsiveContainer width="100%" height={260}>
+      <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height={260}>
         <ScatterChart margin={{ top: 8, right: 8, left: -8, bottom: 14 }}>
           <CartesianGrid />
           <XAxis type="number" dataKey="x" name={xLabel} domain={xa.domain} ticks={xa.ticks} tickFormatter={(v: number) => fmt(v, 0)} tickLine={false}
@@ -180,7 +180,7 @@ function PriceScatter({ title, rho, xKey, xLabel, color, data }: {
             </div>) : null} />
           <Scatter data={pts} fill={color} fillOpacity={0.35} isAnimationActive={false} />
         </ScatterChart>
-      </ResponsiveContainer>
+      </ResponsiveContainer></div>
     </div>
   );
 }

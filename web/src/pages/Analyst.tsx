@@ -137,7 +137,7 @@ function Bubble({ m }: { m: Msg }) {
         {user ? <User size={15} /> : <Bot size={15} />}
       </div>
       <div className={clsx("max-w-[85%] rounded-md px-4 py-2.5 text-sm leading-relaxed",
-        user ? "bg-brand text-white" : m.failed ? "border border-line bg-sunken text-ink2" : "border border-line bg-surface text-ink")}>
+        user ? "bg-brand text-onbrand" : m.failed ? "border border-line bg-sunken text-ink2" : "border border-line bg-surface text-ink")}>
         <div className="whitespace-pre-wrap">{m.content}</div>
         {m.tools && m.tools.length > 0 && (
           <details className="mt-2 text-xs text-ink2">

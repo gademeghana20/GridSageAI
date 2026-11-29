@@ -15,6 +15,7 @@ export default {
         muted: "rgb(var(--muted) / <alpha-value>)",
         brand: "rgb(var(--brand) / <alpha-value>)",
         brandsoft: "rgb(var(--brandsoft) / <alpha-value>)",
+        onbrand: "rgb(var(--onbrand) / <alpha-value>)",
         sidebar: "rgb(var(--sidebar) / <alpha-value>)",
         sidebaractive: "rgb(var(--sidebar-active) / <alpha-value>)",
       },

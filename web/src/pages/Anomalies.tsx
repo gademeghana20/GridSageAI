@@ -67,7 +67,7 @@ export default function Anomalies() {
         <span className="label mr-1">Method</span>
         {Object.entries(METHODS).map(([k, label]) => (
           <button key={k} onClick={() => toggleMethod(k)} aria-pressed={methods.includes(k)}
-            className={clsx("chip", methods.includes(k) ? "border-brand/60 text-ink" : "opacity-60 hover:opacity-100")}>{label}</button>
+            className={clsx("chip", methods.includes(k) ? "border-brand/60 text-ink" : "text-muted hover:text-ink")}>{label}</button>
         ))}
         <span className="mx-1 hidden h-5 w-px bg-line sm:block" />
         <select aria-label="Context" value={ctx} onChange={(e) => setCtx(e.target.value as typeof ctx)}
@@ -83,7 +83,7 @@ export default function Anomalies() {
 
       <ChartCard className="mt-5" title="When anomalies happened" subtitle="Events per quarter, by whether a calendar explanation was found">
         <div className="mb-2"><LegendItems items={[{ label: "Known calendar context", color: c.c1 }, { label: "No explanation found", color: c.muted }]} /></div>
-        <ResponsiveContainer width="100%" height={200}>
+        <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height={200}>
           <BarChart data={quarters} margin={{ top: 5, right: 8, left: -24, bottom: 0 }}>
             <CartesianGrid vertical={false} />
             <XAxis dataKey="q" tickLine={false} interval={3} tickFormatter={(q: string) => q.slice(0, 4)} />
@@ -92,7 +92,7 @@ export default function Anomalies() {
             <Bar dataKey="known" name="Known context" stackId="a" fill={c.c1} isAnimationActive={false} maxBarSize={22} />
             <Bar dataKey="unknown" name="No explanation" stackId="a" fill={c.muted} radius={[3, 3, 0, 0]} isAnimationActive={false} maxBarSize={22} />
           </BarChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer></div>
       </ChartCard>
 
       <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-5">
@@ -107,7 +107,7 @@ export default function Anomalies() {
                   ev?.id === e.id ? "bg-brandsoft" : "hover:bg-sunken")}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="tnum font-medium">{localDateTime(utcAt(data.startUtc, e.start))}</span>
-                  <span className="tnum text-xs text-muted">{e.pct !== null ? `${e.pct > 0 ? "+" : ""}${fmt(e.pct, 1)}%` : ""}</span>
+                  <span className="tnum text-xs text-ink2">{e.pct !== null ? `${e.pct > 0 ? "+" : ""}${fmt(e.pct, 1)}%` : ""}</span>
                 </div>
                 <div className="mt-0.5 text-xs text-ink2">{METHODS[e.method]} · {TYPE_LABEL[e.type] ?? e.type} · {e.hours} h</div>
                 {e.context && <div className="mt-1 text-xs text-brand">{e.context}</div>}
@@ -145,7 +145,7 @@ function EventDetail({ data, ev, colors: c }: { data: AnomaliesData; ev: Anomaly
       subtitle={`${METHODS[ev.method]} · ${ev.detail}`}
       footnote={<>Known context: <b className="text-ink2">{ev.context || "none found"}</b></>}>
       <div className="mb-2"><LegendItems items={[{ label: "Actual", color: c.ink }, { label: "Expected (model)", color: c.c2, dashed: true }, { label: "Flagged hour", color: c.c1 }]} /></div>
-      <ResponsiveContainer width="100%" height={360}>
+      <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height={360}>
         <ComposedChart data={rows} margin={{ top: 5, right: 8, left: -12, bottom: 0 }}>
           <CartesianGrid vertical={false} />
           <ReferenceArea x1={ev.start} x2={ev.end === ev.start ? ev.end + 0.9 : ev.end} fill="var(--grid)" fillOpacity={0.55} ifOverflow="extendDomain" />
@@ -157,7 +157,7 @@ function EventDetail({ data, ev, colors: c }: { data: AnomaliesData; ev: Anomaly
           <Line dataKey="actual" name="Actual" stroke={c.ink} strokeWidth={2} dot={false} isAnimationActive={false} />
           <Scatter dataKey="flag" name="Flagged" fill={c.c1} isAnimationActive={false} />
         </ComposedChart>
-      </ResponsiveContainer>
+      </ResponsiveContainer></div>
     </ChartCard>
   );
 }

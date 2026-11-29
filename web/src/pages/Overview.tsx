@@ -85,7 +85,7 @@ export default function Overview() {
         table={<DataTable columns={[{ key: "date", label: "Date" }, { key: "avg", label: "Avg GW", align: "right" }, { key: "peak", label: "Peak GW", align: "right" }]}
           rows={daily.slice(-400).reverse().map((r) => ({ date: r.date, avg: fmt(r.avg, 1), peak: fmt(r.peak, 1) }))} />}>
         <div className="mb-2"><LegendItems items={[{ label: "7-day average", color: c.c2 }, { label: "28-day average", color: c.c1 }]} /></div>
-        <ResponsiveContainer width="100%" height={300}>
+        <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height={300}>
           <ComposedChart data={daily} margin={{ top: 5, right: 8, left: -12, bottom: 0 }}>
             <CartesianGrid vertical={false} />
             <XAxis dataKey="date" ticks={xTicks} interval={0} tickFormatter={(d: string) => range === "all" ? d.slice(0, 4) : isoDateLabel(d).slice(3, 6)} tickLine={false} />
@@ -95,14 +95,14 @@ export default function Overview() {
             <Line dataKey="d28" name="28-day average" stroke={c.c1} strokeWidth={2.4} dot={false} isAnimationActive={false} connectNulls />
             <Line dataKey="avg" name="Daily average" stroke="transparent" dot={false} activeDot={{ r: 4, fill: c.c1, stroke: "var(--tooltip-bg)", strokeWidth: 2 }} isAnimationActive={false} />
           </ComposedChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer></div>
       </ChartCard>
 
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-5">
         <ChartCard className="lg:col-span-2" title="Wind + solar relative to demand" subtitle="Share of load, % · 2020 = January–September"
           table={<DataTable columns={[{ key: "y", label: "Year" }, { key: "v", label: "% of load", align: "right" }]}
             rows={data.kpis.map((x) => ({ y: x.year, v: fmt(x.windSolarPct, 1) }))} />}>
-          <ResponsiveContainer width="100%" height={250}>
+          <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height={250}>
             <LineChart data={data.kpis} margin={{ top: 24, right: 16, left: -18, bottom: 0 }}>
               <CartesianGrid vertical={false} />
               <XAxis dataKey="year" tickLine={false} tickFormatter={(y: number) => (y === 2020 ? "2020*" : String(y))} />
@@ -113,7 +113,7 @@ export default function Overview() {
                 <LabelList dataKey="windSolarPct" position="top" offset={11} formatter={(v: number) => `${fmt(v, 0)}%`} style={{ fill: c.axis, fontSize: 12 }} />
               </Line>
             </LineChart>
-          </ResponsiveContainer>
+          </ResponsiveContainer></div>
         </ChartCard>
 
         <section className="card p-5 lg:col-span-3">

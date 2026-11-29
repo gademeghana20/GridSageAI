@@ -77,7 +77,7 @@ export default function Forecasting() {
         <ChartCard className="xl:col-span-2" title="Error by model" subtitle="MAPE %, lower is better"
           table={<DataTable columns={[{ key: "m", label: "Model" }, { key: "mape", label: "MAPE %", align: "right" }, { key: "mae", label: "MAE MW", align: "right" }, { key: "hol", label: "Holidays %", align: "right" }]}
             rows={metrics.map((m) => ({ m: MODEL_NAMES[m.model], mape: fmt(m.mape, 2), mae: fmt(m.mae, 0), hol: fmt(m.mapeHolidays, 2) }))} />}>
-          <ResponsiveContainer width="100%" height={300}>
+          <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height={300}>
             <BarChart data={metrics.map((m) => ({ ...m, name: MODEL_NAMES[m.model] }))} layout="vertical" margin={{ top: 0, right: 46, left: 4, bottom: 0 }}>
               <CartesianGrid horizontal={false} />
               <XAxis type="number" domain={barAxis.domain} ticks={barAxis.ticks} tickLine={false} unit="%" />
@@ -88,14 +88,14 @@ export default function Forecasting() {
                 <LabelList dataKey="mape" position="right" formatter={(v: number) => `${fmt(v, 2)}%`} style={{ fill: c.axis, fontSize: 11 }} />
               </Bar>
             </BarChart>
-          </ResponsiveContainer>
+          </ResponsiveContainer></div>
         </ChartCard>
 
         <ChartCard className="xl:col-span-3" title="Error by month" subtitle="MAPE %, GridSage vs official forecast"
           table={<DataTable columns={[{ key: "m", label: "Month" }, { key: "o", label: "GridSage %", align: "right" }, { key: "e", label: "ENTSO-E %", align: "right" }]}
             rows={f.monthly.map((x) => ({ m: x.month, o: fmt(x.ours, 2), e: fmt(x.entsoe, 2) }))} />}>
           <div className="mb-2"><LegendItems items={[{ label: "GridSage", color: c.c1 }, { label: "ENTSO-E official", color: c.c2, dashed: true }]} /></div>
-          <ResponsiveContainer width="100%" height={276}>
+          <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height={276}>
             <LineChart data={f.monthly} margin={{ top: 5, right: 12, left: -14, bottom: 0 }}>
               <CartesianGrid vertical={false} />
               <XAxis dataKey="month" tickLine={false} tickFormatter={(m: string) => monthLabel(m)} />
@@ -104,7 +104,7 @@ export default function Forecasting() {
               <Line dataKey="ours" name="GridSage" stroke={c.c1} strokeWidth={2.2} dot={{ r: 3.5, fill: c.c1, strokeWidth: 0 }} isAnimationActive={false} />
               <Line dataKey="entsoe" name="ENTSO-E official" stroke={c.c2} strokeWidth={2.2} strokeDasharray="6 4" dot={{ r: 3.5, fill: c.c2, strokeWidth: 0 }} isAnimationActive={false} />
             </LineChart>
-          </ResponsiveContainer>
+          </ResponsiveContainer></div>
         </ChartCard>
       </div>
 
@@ -118,13 +118,13 @@ export default function Forecasting() {
           <span className="chip" style={{ borderColor: c.ink }}><span className="h-2 w-2 rounded-full" style={{ background: c.ink }} />Actual</span>
           {SELECTABLE.map((m) => (
             <button key={m} onClick={() => toggle(m)} aria-pressed={shown.includes(m)}
-              className={clsx("chip transition-colors", shown.includes(m) ? "text-ink" : "opacity-60 hover:opacity-100")}
+              className={clsx("chip transition-colors", shown.includes(m) ? "text-ink" : "text-muted hover:text-ink")}
               style={shown.includes(m) ? { borderColor: colorOf[m] } : undefined}>
               <span className="h-2 w-2 rounded-full" style={{ background: colorOf[m] }} />{MODEL_NAMES[m]}
             </button>
           ))}
         </div>
-        <ResponsiveContainer width="100%" height={320}>
+        <div aria-hidden="true" className="h-full w-full"><ResponsiveContainer width="100%" height={320}>
           <LineChart data={weekData} margin={{ top: 5, right: 12, left: -12, bottom: 0 }}>
             <CartesianGrid vertical={false} />
             <XAxis dataKey="t" tickFormatter={(d: Date) => localDayShort(d)} interval={narrow ? 47 : 23} tickLine={false} padding={{ left: 24 }} />
@@ -133,7 +133,7 @@ export default function Forecasting() {
             <Line dataKey="actual" name="Actual" stroke={c.ink} strokeWidth={2.2} dot={false} isAnimationActive={false} />
             {shown.map((m) => <Line key={m} dataKey={m} name={MODEL_NAMES[m]} stroke={colorOf[m]} strokeWidth={1.8} strokeDasharray={m === "gradient_boosting" ? undefined : "6 4"} dot={false} isAnimationActive={false} />)}
           </LineChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer></div>
       </ChartCard>
 
       <div className="mt-5">
