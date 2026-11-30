@@ -40,7 +40,7 @@ Notes:
    - Build command: `npm run build`
    - Publish directory: `web/dist`
    - Environment variables:
-     - `NODE_VERSION = 20`
+     - `NODE_VERSION = 22`
      - `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_DEMO_EMAIL`, `VITE_DEMO_PASSWORD` (from step 0)
    - In Supabase, under **Authentication → URL Configuration**, set the Site URL to your Netlify address.
 4. Click **Deploy**. Page links like `/forecasting` work because of `web/public/_redirects`.

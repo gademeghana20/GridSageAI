@@ -530,7 +530,7 @@ The browser tests build the site with sign-in switched off, so CI never touches 
 
 ## 15. Run it on your computer
 
-**You need:** Python 3.12, Node.js 20+, and SQL Server (LocalDB) for the database steps. Commands are for Windows PowerShell.
+**You need:** Python 3.12, Node.js 22+, and SQL Server (LocalDB) for the database steps. Commands are for Windows PowerShell.
 
 ### 1. Get the code and the Python environment
 
