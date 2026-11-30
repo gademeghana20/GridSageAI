@@ -510,7 +510,7 @@ flowchart TB
 | **Streamlit pages** (`test_app_pages.py`) | Every page and key filters, headless | ✅ **12 / 12** |
 | **Website build** | Strict TypeScript type-check and production build | ✅ |
 | **Browser tests** (Playwright, `web/e2e/`) | Sign-in page, demo account, every page and its charts, headline numbers, table view, filters, week picker, anomaly events, theme toggle, 404, phone layout | ✅ **20 / 20** |
-| **Accessibility** (axe-core) | WCAG 2.1 A and AA on every page, in dark and light mode | ✅ 0 violations |
+| **Accessibility** (axe-core) | WCAG 2.1 A and AA on every page in dark mode, and on the main pages in light mode | ✅ 0 violations |
 | **Dependency scans** | `pip-audit` (Python) and `npm audit` (website, high severity and above) | ✅ |
 | **Live site** | Demo sign-in, real sign-in, wrong password, sign-out, protected pages, every page loads with zero browser errors | ✅ |
 
