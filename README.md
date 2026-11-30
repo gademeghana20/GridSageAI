@@ -628,18 +628,20 @@ streamlit run app/streamlit_app.py --server.port 8601
 
 ## 17. Deploying it
 
-The live site runs on free services:
+The live site runs on two free services:
 
 - **Website:** **Netlify**, building the `web` folder (settings in `netlify.toml`). Every push to `main` redeploys.
 - **Sign-in:** a **Supabase** project with email authentication. Sign-up is disabled, and there is one demo user.
-- **AI analyst API:** **Render**, from the Blueprint in `render.yaml`. It installs only `requirements-api.txt`, allows calls only from the Netlify site, and caps AI questions per minute and per day. The Anthropic key lives only in Render's settings.
+
+
+The AI analyst API is **ready to host but not deployed**, because every answer costs Anthropic API credit. A Render Blueprint (`render.yaml`) sets it up in one click: it installs only `requirements-api.txt`, allows calls only from the Netlify site, and caps AI questions per minute and per day. The Anthropic key would live only in Render's settings.
 
 **[docs/deployment.md](docs/deployment.md)** is a click-by-click guide. It covers:
 - creating the Supabase project and the demo user
 - the Netlify environment variables
 - making the Netlify project **public** (Netlify projects start private)
 - setting the Supabase Site URL
-- hosting the API on Render and connecting it to the website
+- hosting the API on Render and connecting it to the website (optional, paid AI usage)
 
 ---
 
