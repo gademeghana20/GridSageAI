@@ -436,7 +436,7 @@ The analyst uses Claude (`claude-opus-5-5`) to answer plain-English questions. I
   - at most 8 lookup rounds per question
   - questions up to 1,000 characters
   - 10 questions per minute on the API
-  - a daily question cap in the Streamlit tool
+  - a daily question cap on the API and in the Streamlit tool
 - **Transparency:** each answer lists the lookups behind it.
 - **Resilience:** Claude's server-side refusal fallback is enabled, and errors produce friendly messages, never crashes.
 
@@ -487,7 +487,7 @@ flowchart TB
 |---|---|
 | **Sign-in** | Supabase Auth (email + password). Dashboard pages redirect signed-out visitors to sign-in. Sign-up is disabled, so only the demo account and accounts the owner creates can sign in. |
 | **Keys** | The Supabase **publishable** key is designed to be public. The **secret** key is never used in the website. The Anthropic key lives only on the API server, never in the browser. |
-| **Secrets in git** | `.env` and `web/.env` are git-ignored. The repo is private. |
+| **Secrets in git** | `.env` and `web/.env` are git-ignored. No key or password has ever been committed. |
 | **AI safety** | Read-only tools only, with no model-generated SQL. Schema-validated arguments. Rate and round limits. |
 | **CORS** | The API answers browsers only from the listed website addresses. |
 | **Data files** | Sign-in protects the pages. The pre-computed JSON files remain downloadable by anyone who knows their address, which is acceptable for this public dataset. |
@@ -505,7 +505,7 @@ flowchart TB
 | **Forecast leakage test** (`check_no_leakage.py`) | Inputs unchanged when data after D-2 is hidden (6 days, including both clock changes and a holiday) | ✅ **6 / 6** |
 | **Forecast and anomaly loads** | SQL MAPE vs results file; anomaly counts and residuals vs fact table | ✅ 2 + 3 |
 | **AI analyst** (`test_analyst.py`) | Tool loop with a scripted model client; argument validation; tool numbers vs SQL | ✅ **19 / 19** |
-| **API** (`test_api.py`) | Every endpoint, 422 on bad input, 503 without a key, CORS | ✅ **15 / 15** |
+| **API** (`test_api.py`) | Every endpoint, 422 on bad input, 503 without a key, CORS, the daily question cap | ✅ **16 / 16** |
 | **Website data** (`test_web_data.py`) | JSON vs verified outputs; 2019 MAPE recomputed from hourly values | ✅ **14 / 14** |
 | **Streamlit pages** (`test_app_pages.py`) | Every page and key filters, headless | ✅ **12 / 12** |
 | **Website build** | Strict TypeScript type-check and production build | ✅ |
@@ -617,7 +617,6 @@ streamlit run app/streamlit_app.py --server.port 8601
 | Setting | What it does | Default |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | **Secret.** Enables the AI analyst. | none |
-| `GRIDSAGE_CORS_ORIGINS` | Website addresses allowed to call the API | `http://localhost:5173,http://localhost:4173` |
 | `GRIDSAGE_ASK_LIMIT_PER_MIN` | AI questions per minute on the API, across all visitors | 10 |
 | `GRIDSAGE_DAILY_AI_LIMIT` | AI questions per day on the API and in the Streamlit tool (0 turns the AI off) | 100 |
 | `GRIDSAGE_CORS_ORIGINS` | Websites allowed to call the API from a browser (comma-separated) | localhost 5173 and 4173 |
