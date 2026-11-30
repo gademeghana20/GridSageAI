@@ -516,11 +516,12 @@ flowchart TB
 
 ### Continuous integration
 
-Every push and pull request runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on GitHub Actions, in three parallel jobs:
+Every push and pull request runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on GitHub Actions, in four parallel jobs:
 
 | Job | Steps |
 |---|---|
 | **Python** | Install `requirements.txt` → data, API, AI analyst and Streamlit tests → `pip-audit` |
+| **API (Render build)** | Install only `requirements-api.txt`, exactly as Render does → API tests → `pip-audit` |
 | **Website** | `npm ci` → `npm audit` → strict type-check and production build |
 | **Browser tests** | Build and serve the site → Playwright on desktop and phone Chromium → axe accessibility scans. The test report is uploaded if anything fails. |
 
@@ -617,8 +618,9 @@ streamlit run app/streamlit_app.py --server.port 8601
 |---|---|---|
 | `ANTHROPIC_API_KEY` | **Secret.** Enables the AI analyst. | none |
 | `GRIDSAGE_CORS_ORIGINS` | Website addresses allowed to call the API | `http://localhost:5173,http://localhost:4173` |
-| `GRIDSAGE_ASK_LIMIT_PER_MIN` | AI questions per minute on the API | 10 |
-| `GRIDSAGE_DAILY_AI_LIMIT` | AI questions per day in the Streamlit tool | 100 |
+| `GRIDSAGE_ASK_LIMIT_PER_MIN` | AI questions per minute on the API, across all visitors | 10 |
+| `GRIDSAGE_DAILY_AI_LIMIT` | AI questions per day on the API and in the Streamlit tool (0 turns the AI off) | 100 |
+| `GRIDSAGE_CORS_ORIGINS` | Websites allowed to call the API from a browser (comma-separated) | localhost 5173 and 4173 |
 | `GRIDSAGE_DATA_DIR` | Where the data snapshot is read from | `data/app` |
 | `GRIDSAGE_SERVER` | SQL Server instance for the database scripts | `(localdb)\MSSQLLocalDB` |
 
@@ -626,17 +628,18 @@ streamlit run app/streamlit_app.py --server.port 8601
 
 ## 17. Deploying it
 
-The live site runs on two free services:
+The live site runs on free services:
 
 - **Website:** **Netlify**, building the `web` folder (settings in `netlify.toml`). Every push to `main` redeploys.
 - **Sign-in:** a **Supabase** project with email authentication. Sign-up is disabled, and there is one demo user.
+- **AI analyst API:** **Render**, from the Blueprint in `render.yaml`. It installs only `requirements-api.txt`, allows calls only from the Netlify site, and caps AI questions per minute and per day. The Anthropic key lives only in Render's settings.
 
 **[docs/deployment.md](docs/deployment.md)** is a click-by-click guide. It covers:
 - creating the Supabase project and the demo user
 - the Netlify environment variables
 - making the Netlify project **public** (Netlify projects start private)
 - setting the Supabase Site URL
-- hosting the API on Render (optional)
+- hosting the API on Render and connecting it to the website
 
 ---
 
@@ -661,7 +664,9 @@ GridSageAI/
 ├─ data/app/             Verified Parquet snapshot (raw and processed data are not committed)
 ├─ docs/                 Methodology for every step, screenshots, deployment guide
 ├─ .github/workflows/    CI: tests, dependency scans, build, browser tests
-└─ netlify.toml          Website build settings
+├─ netlify.toml          Website build settings
+├─ render.yaml           API hosting settings (Render Blueprint)
+└─ requirements-api.txt  The API's runtime dependencies only (used by Render)
 ```
 
 ---

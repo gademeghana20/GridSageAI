@@ -113,7 +113,7 @@ export default function Analyst() {
 function notice(s: Status) {
   switch (s) {
     case "ready": return "Try one of these, or type your own question.";
-    case "checking": return "Connecting…";
+    case "checking": return "Waking up the analyst. This can take up to a minute after a quiet spell.";
     case "no-key": return "The AI analyst is not configured yet.";
     case "offline": return "The AI analyst is offline right now.";
     default: return "Here are examples of what you can ask.";

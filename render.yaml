@@ -1,0 +1,24 @@
+# Render Blueprint for the GridSage API and AI analyst (free tier).
+# Render dashboard -> New -> Blueprint -> pick this repo. You are asked for ANTHROPIC_API_KEY; it is never stored in git.
+services:
+  - type: web
+    name: gridsage-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: ANTHROPIC_API_KEY
+        sync: false            # entered in the Render dashboard, never committed
+      - key: GRIDSAGE_CORS_ORIGINS
+        value: https://gridsageai-w7x9.netlify.app
+      - key: GRIDSAGE_ASK_LIMIT_PER_MIN
+        value: "10"
+      - key: GRIDSAGE_DAILY_AI_LIMIT
+        value: "100"

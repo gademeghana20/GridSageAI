@@ -40,5 +40,13 @@ check("CORS allows the local React site", r.headers.get("access-control-allow-or
 r = c.get("/health", headers={"Origin": "https://evil.example"})
 check("CORS rejects unknown origins", "access-control-allow-origin" not in r.headers)
 r = c.get("/openapi.json"); check("openapi schema", r.status_code == 200 and "/ask" in r.json()["paths"])
+
+# Daily cost cap: with a (fake) key configured but the cap reached, /ask must refuse before any AI call is made.
+import api.main as m  # noqa: E402
+os.environ["ANTHROPIC_API_KEY"] = "dummy-not-a-real-key"
+m.DAILY_AI_LIMIT = 0
+r = c.post("/ask", json={"question": "Peak demand in 2019?"})
+check("daily question cap -> 429, no AI call", r.status_code == 429 and "today's question limit" in r.json()["detail"])
+os.environ["ANTHROPIC_API_KEY"] = ""
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

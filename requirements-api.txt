@@ -1,0 +1,9 @@
+# Only what the API and AI analyst need at runtime (used by the Render deployment).
+# Pinned to the versions tested locally and in CI.
+fastapi==0.165.0
+uvicorn==0.54.0
+pandas==3.1.1
+numpy==2.5.5
+pyarrow==26.0.1
+anthropic==2.14.0
+python-dotenv==1.2.4

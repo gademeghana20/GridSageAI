@@ -55,17 +55,27 @@ Every push to `main` redeploys automatically.
 
 ## B. Optional: live AI Analyst (FastAPI on Render)
 Do this only if you want visitors to chat with the analyst. Every question costs Anthropic credit, so **set a monthly spend limit in the Anthropic Console**.
-1. On https://render.com, create a **New Web Service** from the repo:
-   - Runtime: Python 3.12
-   - Build command: `pip install -r requirements.txt`
-   - Start command: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
-2. Add these environment variables:
-   - `ANTHROPIC_API_KEY`
-   - `GRIDSAGE_CORS_ORIGINS=https://<your-site>.netlify.app`
-   - `GRIDSAGE_ASK_LIMIT_PER_MIN=10`
-3. In the website host, set `VITE_API_URL=https://<your-api>.onrender.com` and redeploy.
+The repo includes a Render Blueprint ([`render.yaml`](../render.yaml)) with every setting filled in.
 
-The free tier sleeps when idle, so the first answer after a pause is slow. Without this step, the AI page explains how the analyst works and the rest of the site is unaffected.
+1. In the [Anthropic Console](https://console.anthropic.com), create an API key for this project and set a **monthly spend limit** (Settings → Limits).
+2. On https://render.com, sign in with GitHub, then **New → Blueprint** and pick the `GridSageAI` repo.
+3. Render asks for `ANTHROPIC_API_KEY`. Paste the key there. It is stored only in Render, never in git.
+4. Click **Apply**. The first build takes a few minutes. Then open `https://<your-api>.onrender.com/health`; it should say `"ai_configured": true`.
+5. In Netlify, add the environment variable `VITE_API_URL=https://<your-api>.onrender.com` (no trailing slash), then **Deploys → Trigger deploy**.
+
+What the Blueprint sets up:
+
+| Setting | Value |
+|---|---|
+| Plan | Free, Frankfurt region |
+| Build | `pip install -r requirements-api.txt` (only the API's dependencies, pinned) |
+| Start | `uvicorn api.main:app --host 0.0.0.0 --port $PORT` |
+| Health check | `/health` |
+| `GRIDSAGE_CORS_ORIGINS` | the Netlify site, so only it can call the API from a browser |
+| `GRIDSAGE_ASK_LIMIT_PER_MIN` | 10 questions per minute across all visitors |
+| `GRIDSAGE_DAILY_AI_LIMIT` | 100 questions per day across all visitors (resets if the server restarts) |
+
+The free tier sleeps after 15 minutes without traffic, so the first visit after a pause takes up to a minute while the AI page shows "Waking up the analyst". Without this step, the AI page explains how the analyst works and the rest of the site is unaffected.
 
 ## C. Optional: Streamlit internal tool
 The Streamlit app (`app/streamlit_app.py`) can still be deployed on Streamlit Community Cloud:

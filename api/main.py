@@ -34,7 +34,11 @@ CORS_ORIGINS = [o.strip() for o in os.environ.get(
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
 ASK_LIMIT_PER_MIN = int(os.environ.get("GRIDSAGE_ASK_LIMIT_PER_MIN", "10"))
+# Cost guard for a public deployment: total AI questions per UTC day across all visitors (0 = AI off).
+# Kept in memory, so it resets when the server restarts; the Anthropic Console spend limit is the hard backstop.
+DAILY_AI_LIMIT = int(os.environ.get("GRIDSAGE_DAILY_AI_LIMIT", "100"))
 _ask_times: deque = deque()
+_daily = {"day": "", "count": 0}
 
 
 def _run(name: str, **args):
@@ -104,11 +108,17 @@ def ask(req: AskRequest):
     if not health()["ai_configured"]:
         raise HTTPException(status_code=503, detail="AI analyst not configured: set ANTHROPIC_API_KEY on the server.")
     now = time.time()
+    today = time.strftime("%Y-%m-%d", time.gmtime(now))
+    if _daily["day"] != today:
+        _daily.update(day=today, count=0)
+    if _daily["count"] >= DAILY_AI_LIMIT:
+        raise HTTPException(status_code=429, detail="The analyst has reached today's question limit. Please try again tomorrow.")
     while _ask_times and now - _ask_times[0] > 60:
         _ask_times.popleft()
     if len(_ask_times) >= ASK_LIMIT_PER_MIN:
         raise HTTPException(status_code=429, detail="Too many questions; try again in a minute.")
     _ask_times.append(now)
+    _daily["count"] += 1
     history = [{"role": m["role"], "content": str(m["content"])} for m in req.history
                if m.get("role") in ("user", "assistant") and m.get("content")]
     from analyst.analyst import EnergyAnalyst
