@@ -1,0 +1,4 @@
+# GitHub language bar: notebooks are mostly saved chart images and outputs, which would make the
+# repo look ~85% "Jupyter Notebook". Count them as documentation so the bar reflects the code.
+# They still render normally on GitHub.
+*.ipynb linguist-documentation
